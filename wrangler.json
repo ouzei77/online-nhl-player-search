@@ -9,7 +9,9 @@
 	},
 	"upload_source_maps": true,
 	"vars": {
-		"VALUE_FROM_CLOUDFLARE": "Hello from Cloudflare",
 		"CLIENT_ORIGIN": "*"
-	}
+	},
+	"ratelimits": [
+		{ "name": "NHL_LIMIT", "namespace_id": "4201", "simple": { "limit": 60, "period": 60 } }
+	]
 }

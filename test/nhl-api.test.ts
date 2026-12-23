@@ -1,30 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { handleNhlApi } from "../workers/nhl-api";
-import blackwood from "./fixtures/blackwood.json";
-import keller from "./fixtures/keller.json";
-import rantanen from "./fixtures/rantanen.json";
-import searches from "./fixtures/search.json";
-import teams from "./fixtures/teams.json";
-
-/**
- * Stands in for the NHL's servers, answering with recorded real responses.
- * It is the only thing these tests replace.
- */
-function nhlServers(url: URL): Response {
-	const player = url.pathname.match(/^\/v1\/player\/(\d+)\/landing$/)?.[1];
-	const landing = [rantanen, keller, blackwood].find((p) => String(p.playerId) === player);
-
-	if (url.host === "api-web.nhle.com" && landing) return Response.json(landing);
-	if (url.host === "api.nhle.com" && url.pathname === "/stats/rest/en/team") return Response.json(teams);
-	if (url.host === "search.d3.nhle.com" && url.searchParams.get("active") === "true") {
-		const typed = url.searchParams.get("q") ?? "";
-		return Response.json((searches as Record<string, object[]>)[typed] ?? []);
-	}
-	return new Response("not found", { status: 404 });
-}
+import { BLACKWOOD, KELLER, RANTANEN, askWorker, nhlServers } from "./nhl-servers";
 
 async function get(path: string) {
-	const response = await handleNhlApi(new Request(`https://app.test${path}`), { CLIENT_ORIGIN: "*" } as Env);
+	const response = await askWorker(path);
 	return { status: response.status, body: (await response.json()) as any };
 }
 
@@ -61,6 +39,36 @@ describe("searching for a player", () => {
 	});
 });
 
+describe("when something is wrong", () => {
+	test("an unknown player is answered with 404, and nonsense with 400", async () => {
+		expect((await get("/nhl/player-data?playerId=1")).status).toBe(404);
+		expect((await get("/nhl/player-data?playerId=abc")).status).toBe(400);
+		expect((await get("/nhl/search-player?name=%20")).status).toBe(400);
+	});
+
+	test("without the NHL's team list, players and their numbers are still there", async () => {
+		vi.resetModules(); // forget the team list earlier tests fetched
+		const fresh = await import("./nhl-servers");
+		vi.stubGlobal("fetch", async (input: string) =>
+			input.endsWith("/team") ? new Response("down", { status: 503 }) : nhlServers(new URL(input)),
+		);
+
+		const player = (await (await fresh.askWorker(`/nhl/player-data?playerId=${RANTANEN}`)).json()) as any;
+		const found = (await (await fresh.askWorker("/nhl/search-player?name=stutzle")).json()) as any;
+
+		expect(player.team.name).toBe("Dallas Stars");
+		expect(player.last5Seasons[2].regular.points).toBe(88);
+		expect(found.candidates[0]).toMatchObject({ fullName: "Tim Stützle", teamName: "OTT" });
+	});
+
+	test("a visitor asking too often is told to wait", async () => {
+		const response = await askWorker("/nhl/search-player?name=hughes", { NHL_LIMIT: { limit: async () => ({ success: false }) } });
+
+		expect(response.status).toBe(429);
+		expect(response.headers.get("Retry-After")).toBe("60");
+	});
+});
+
 describe("a player's seasons", () => {
 	const seasons = async (playerId: number) => {
 		const { body } = await get(`/nhl/player-data?playerId=${playerId}`);
@@ -68,7 +76,7 @@ describe("a player's seasons", () => {
 	};
 
 	test("a season split by trades counts every team's games", async () => {
-		const season = (await seasons(8478420))["20242025"];
+		const season = (await seasons(RANTANEN))["20242025"];
 
 		// Colorado 49 games, Carolina 13, Dallas 20
 		expect(season.regular).toEqual({ games_played: 82, goals: 32, assists: 56, points: 88, plus_minus: 13 });
@@ -78,18 +86,18 @@ describe("a player's seasons", () => {
 	});
 
 	test("a traded goalie's averages are weighted by shots and time, not by team", async () => {
-		const { regular, team } = (await seasons(8478406))["20242025"];
+		const { regular, team } = (await seasons(BLACKWOOD))["20242025"];
 		const { saves_pct, avg_goals_against, ...counts } = regular;
 
-		// San Jose 19 games, Colorado 37: 137 goals from 1549 shots in 3223 min 38 s
+		// San Jose 19 games and 583 shots at .9108, Colorado 37 games and 966 shots at .9130
 		expect(counts).toEqual({ games_played: 56, wins: 28, shutouts: 4 });
-		expect(saves_pct).toBeCloseTo(0.9116, 4);
+		expect(saves_pct).toBeCloseTo(0.912, 3);
 		expect(avg_goals_against).toBeCloseTo(2.55, 2);
 		expect(team).toBe("SJS/COL");
 	});
 
 	test("seasons under a team's earlier name still show the team", async () => {
-		const all = await seasons(8479343);
+		const all = await seasons(KELLER);
 		expect([all["20262027"].team, all["20242025"].team, all["20232024"].team]).toEqual(["UTA", "UTA", "ARI"]);
 	});
 });

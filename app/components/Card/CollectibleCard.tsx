@@ -1,161 +1,88 @@
-import { memo, useCallback } from 'react';
-import type { PlayerBase } from '~/types/player';
-import { DEFAULT_SKATER_MUG } from '~/types/player';
+import type { KeyboardEvent, SyntheticEvent } from 'react';
+import type { Player } from '../../../shared/player';
 import styles from './CollectibleCard.module.css';
 
-// Map NHL triCodes to CSS team theme classes used by the collectible card template
-const TEAM_CLASS_MAP: Record<string, string> = {
-	ANA: 'anaheim-ducks',
-	ARI: 'arizona-coyotes',
-	BOS: 'boston-bruins',
-	BUF: 'buffalo-sabres',
-	CGY: 'calgary-flames',
-	CAR: 'carolina-hurricanes',
-	CHI: 'chicago-blackhawks',
-	COL: 'colorado-avalanche',
-	CBJ: 'columbus-blue-jackets',
-	DAL: 'dallas-stars',
-	DET: 'detroit-red-wings',
-	EDM: 'edmonton-oilers',
-	FLA: 'florida-panthers',
-	LAK: 'los-angeles-kings',
-	MIN: 'minnesota-wild',
-	MTL: 'montreal-canadiens',
-	NSH: 'nashville-predators',
-	NJD: 'new-jersey-devils',
-	NYI: 'new-york-islanders',
-	NYR: 'new-york-rangers',
-	OTT: 'ottawa-senators',
-	PHI: 'philadelphia-flyers',
-	PIT: 'pittsburgh-penguins',
-	SJS: 'san-jose-sharks',
-	SEA: 'seattle-kraken',
-	STL: 'st-louis-blues',
-	TBL: 'tampa-bay-lightning',
-	TOR: 'toronto-maple-leafs',
-	UTA: 'utah-mammoth',
-	VAN: 'vancouver-canucks',
-	VGK: 'vegas-golden-knights',
-	WSH: 'washington-capitals',
-	WPG: 'winnipeg-jets'
-};
+const DEFAULT_HEADSHOT = 'https://assets.nhle.com/mugs/nhl/default-skater.png';
 
 interface CollectibleCardProps {
-	playerData: PlayerBase;
-	image: string;
-	onFlip?: () => void;
-	isFlipped?: boolean;
+	/** Null shows an empty card */
+	player: Player | null;
+	isFlipped: boolean;
+	onFlip: () => void;
 }
 
-/**
- * Module-level handler: hide broken logo images.
- * Defined once — avoids allocating a new closure per render.
- */
-const handleLogoError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-	e.currentTarget.style.display = 'none';
-};
+export default function CollectibleCard({ player, isFlipped, onFlip }: CollectibleCardProps) {
+	const headshot = player?.headshotUrl ?? DEFAULT_HEADSHOT;
+	const logo = player?.team?.logoUrl ?? '/NHL.ico';
+	const classes = [
+		styles.nhlCard,
+		styles[player?.team?.alias ?? ''],
+		styles.clickable,
+		isFlipped && styles.flipped
+	];
 
-/**
- * Module-level handler: fallback for broken player headshot.
- * Uses a `data-default-tried` flag to prevent an infinite error loop
- * when the fallback itself is unavailable.
- */
-const handlePlayerImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-	if (!e.currentTarget.dataset.defaultTried) {
-		e.currentTarget.dataset.defaultTried = '1';
-		e.currentTarget.src = DEFAULT_SKATER_MUG;
-	}
-};
-
-/** Helper: join class names, filtering out empty strings */
-function cx(...classes: (string | false | undefined | null)[]): string {
-	return classes.filter(Boolean).join(' ');
-}
-
-export default memo(function CollectibleCard({
-	playerData,
-	image,
-	onFlip,
-	isFlipped
-}: CollectibleCardProps) {
-	const teamAbbrev = playerData?.team?.alias;
-	const teamClassKey = teamAbbrev ? TEAM_CLASS_MAP[teamAbbrev] : null;
-	const teamClassName = teamClassKey ? styles[teamClassKey] : '';
-	const teamName = playerData?.team?.name || teamAbbrev || 'NHL Team';
-	const jerseyNumber = playerData?.jersey_number;
-	const playerName = playerData?.full_name || '';
-
-	const handleKeyDown = useCallback(
-		(e: React.KeyboardEvent) => {
-			if (onFlip && (e.key === 'Enter' || e.key === ' ')) {
-				e.preventDefault();
-				onFlip();
-			}
-		},
-		[onFlip]
-	);
+	const flipWithKeyboard = (e: KeyboardEvent) => {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			onFlip();
+		}
+	};
 
 	return (
 		<div
-			className={cx(
-				styles.nhlCard,
-				teamClassName,
-				onFlip && styles.clickable,
-				isFlipped && styles.flipped
-			)}
+			className={classes.filter(Boolean).join(' ')}
 			onClick={onFlip}
-			role={onFlip ? 'button' : undefined}
-			tabIndex={onFlip ? 0 : undefined}
-			onKeyDown={onFlip ? handleKeyDown : undefined}
+			role="button"
+			tabIndex={0}
+			onKeyDown={flipWithKeyboard}
 		>
 			{/* LAYER 1: Player Background Image */}
 			<div className={styles.playerLayer}>
-				{image && (
-					<img
-						src={image}
-						alt={playerName ? `${playerName} headshot` : 'Player headshot'}
-						className={styles.playerBgImg}
-						onError={handlePlayerImgError}
-					/>
-				)}
+				{/* The keys give each player fresh images, so that one's missing picture doesn't affect the next */}
+				<img
+					key={headshot}
+					src={headshot}
+					alt={player ? `${player.full_name} headshot` : 'Player headshot'}
+					className={styles.playerBgImg}
+					onError={showDefaultHeadshot}
+				/>
 			</div>
 
 			{/* LAYER 2: The "V" Shape Overlays (placed behind player via z-index) */}
-			<div className={cx(styles.vPanel, styles.panelLeft)}>
+			<div className={`${styles.vPanel} ${styles.panelLeft}`}>
 				<div className={styles.panelTexture}></div>
 			</div>
 
-			<div className={cx(styles.vPanel, styles.panelRight)}>
+			<div className={`${styles.vPanel} ${styles.panelRight}`}>
 				<div className={styles.iceTexture}></div>
 			</div>
 
 			{/* LAYER 3: Top Content (Logos & Text) */}
 			<div className={styles.nhlCardContent}>
-				{/* Team logo top left */}
 				<div className={styles.teamLogoTopLeft}>
 					<img
-						src={playerData?.team?.logoUrl || '/NHL.ico'}
-						alt={playerData?.team?.logoUrl ? teamName : 'NHL'}
+						key={logo}
+						src={logo}
+						alt={player?.team?.logoUrl ? player.team.name : 'NHL'}
 						className={styles.teamLogo}
-						onError={handleLogoError}
+						onError={hide}
 					/>
 				</div>
 
-				{/* Bottom banners */}
 				<div className={styles.bottomBannerContainer}>
 					<div className={styles.bannerTop}>
-						<span className={styles.teamNameText}>{teamName}</span>
+						<span className={styles.teamNameText}>{player?.team?.name ?? 'NHL Team'}</span>
 					</div>
 					<div className={styles.bannerBottom}>
-						<span className={styles.playerName}>{playerName || 'Search for a player'}</span>
-						{jerseyNumber != null && (
-							<span className={styles.playerNumber}>#{jerseyNumber}</span>
+						<span className={styles.playerName}>{player?.full_name ?? 'Search for a player'}</span>
+						{player?.jersey_number != null && (
+							<span className={styles.playerNumber}>#{player.jersey_number}</span>
 						)}
 					</div>
 				</div>
 
-				{/* Mobile flip hint - only show on front side */}
-				{onFlip && !isFlipped && playerName && playerName !== 'Search for a player' && (
+				{/* Shown on phones only */}
+				{player && !isFlipped && (
 					<div className={styles.flipHint}>
 						<div className={styles.flipHintText}>Tap to view stats</div>
 					</div>
@@ -163,4 +90,13 @@ export default memo(function CollectibleCard({
 			</div>
 		</div>
 	);
-});
+}
+
+function hide(e: SyntheticEvent<HTMLImageElement>) {
+	e.currentTarget.style.display = 'none';
+}
+
+function showDefaultHeadshot(e: SyntheticEvent<HTMLImageElement>) {
+	const img = e.currentTarget;
+	if (img.src !== DEFAULT_HEADSHOT) img.src = DEFAULT_HEADSHOT;
+}

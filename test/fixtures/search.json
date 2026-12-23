@@ -371,5 +371,35 @@
 			"active": true
 		}
 	],
-	"gretzky": []
+	"gretzky": [],
+	"rantanen": [
+		{
+			"playerId": "8478420",
+			"name": "Mikko Rantanen",
+			"positionCode": "R",
+			"teamId": "25",
+			"teamAbbrev": "DAL",
+			"active": true
+		}
+	],
+	"blackwood": [
+		{
+			"playerId": "8478406",
+			"name": "Mackenzie Blackwood",
+			"positionCode": "G",
+			"teamId": "21",
+			"teamAbbrev": "COL",
+			"active": true
+		}
+	],
+	"clayton keller": [
+		{
+			"playerId": "8479343",
+			"name": "Clayton Keller",
+			"positionCode": "R",
+			"teamId": "68",
+			"teamAbbrev": "UTA",
+			"active": true
+		}
+	]
 }

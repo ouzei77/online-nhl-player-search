@@ -4,14 +4,10 @@ A full-stack web application for searching and viewing NHL player profiles and s
 
 ## Features
 
-- 🏒 Search for any active or historical NHL player by name
-- 📊 View detailed player stats — current season, career totals, and last 5 games
-- 🏆 See player awards and achievements
-- 🚀 Server-side rendering via Cloudflare Workers
-- ⚡️ Hot Module Replacement (HMR) during local development
-- 🔒 TypeScript throughout
-- 🎉 TailwindCSS for styling
-- 🔎 Built-in Cloudflare observability
+- 🏒 Search for any active NHL player by name, with or without accents
+- 📊 See the current season, career totals and last 5 seasons, playoffs included
+- 🃏 Collectible card in the team's colours, which flips over on phones
+- 📱 Works on computers, tablets and phones
 
 ## Getting Started
 
@@ -47,51 +43,42 @@ The Cloudflare Workers environment is emulated locally by Miniflare (built into 
 | Script | Description |
 |--------|-------------|
 | `npm run dev` | Start the development server with HMR |
+| `npm test` | Run the tests |
+| `npm run typecheck` | Check the types |
 | `npm run build` | Create a production build |
 | `npm run preview` | Preview the production build locally |
-| `npm run deploy` | Deploy to Cloudflare Workers |
+| `npm run deploy` | Build and deploy to Cloudflare Workers |
 | `npm run cf-typegen` | Regenerate TypeScript types from `wrangler.json` bindings |
-| `npm run check` | Type-check, build, and dry-run deploy |
+| `npm run check` | Everything above that can fail, ending in a dry-run deploy |
 
 ## Project Structure
 
 ```
 online-nhl-player-search/
-├── app/                    # React Router application
-│   ├── routes/             # File-based routes
-│   │   ├── home.tsx        # Home / search page
-│   │   └── player.tsx      # Player profile page
-│   ├── components/         # Shared UI components
-│   ├── types/              # Shared TypeScript types
-│   └── root.tsx            # App shell (HTML document)
-├── workers/                # Cloudflare Worker entry points
-│   ├── app.ts              # Main Worker — routes requests to React Router or API
-│   └── nhl-api.ts          # NHL API proxy handler
-├── docs/                   # Project documentation
-│   ├── architecture.md     # App architecture overview
-│   └── nhl-api-landing-endpoint.md  # NHL API reference
-├── public/                 # Static assets
-├── wrangler.json           # Cloudflare Workers configuration
-└── vite.config.ts          # Vite + Cloudflare plugin configuration
+├── app/            # The page: React Router, components, styles
+├── workers/        # The Worker: serves the page and the data under /nhl/
+├── shared/         # Types both sides use
+├── test/           # Tests, and recorded answers from the NHL
+├── docs/           # Architecture, and the NHL's landing endpoint
+├── public/         # Static files
+├── GLOSSARY.md     # The words the project uses
+└── wrangler.json   # Cloudflare Workers configuration
 ```
 
 For a deeper explanation of how the pieces fit together, see [docs/architecture.md](docs/architecture.md).
 
 ## How It Works
 
-1. A user types a player name into the search box on the home page.
-2. The browser calls the `/nhl/` API proxy that runs inside the Cloudflare Worker.
-3. The Worker fetches data from the public NHL API (`https://api-web.nhle.com/`) and returns it as JSON.
-4. The React Router frontend renders the player profile page with stats, awards, and recent games.
-
-See [docs/nhl-api-landing-endpoint.md](docs/nhl-api-landing-endpoint.md) for full details on the NHL API response format.
+1. You type a name, and the page asks the Worker for matching players.
+2. The Worker asks the NHL's search and returns the active players who match.
+3. You choose one. The Worker fetches the player's statistics from the NHL, adds up seasons split by trades, and returns them.
+4. The page shows the statistics and the card.
 
 ## Deployment
 
 If you don't have a Cloudflare account, [create one for free](https://dash.cloudflare.com/sign-up). Then run:
 
 ```bash
-npm run build
 npm run deploy
 ```
 

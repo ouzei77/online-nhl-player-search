@@ -1,182 +1,64 @@
-import type { Route } from './+types/player';
-import type { PlayerData } from '~/types/player';
-import { DEFAULT_SKATER_MUG } from '~/types/player';
 import { useState } from 'react';
-import '../Global.css';
+import type { Player } from '../../shared/player';
+import CollectibleCard from '../components/Card/CollectibleCard';
 import LoadingScreen from '../components/LoadingScreen/LoadingScreen';
 import SearchForm from '../components/Search/SearchForm';
 import StatsPanel from '../components/Stats/StatsPanel';
-import CollectibleCard from '../components/Card/CollectibleCard';
+import { loadPlayer } from '../player-client';
 
-export function meta({}: Route.MetaArgs) {
+/** How long a player's pictures may hold up their statistics */
+const PICTURES_WAIT_MS = 1500;
+
+export function meta() {
 	return [
 		{ title: 'NHL Player Search' },
 		{ name: 'description', content: 'Search for NHL player statistics and information' }
 	];
 }
 
-export default function PlayerCard({}: Route.ComponentProps) {
-	// Since API is on the same domain, we can use relative URLs
-	const baseUrl = '';
-
-	const [image, setImage] = useState<string | null>(null);
-	const [playerData, setPlayerData] = useState<PlayerData | null>(null);
-	const [careerStats, setCareerStats] = useState<PlayerData['careerStats'] | null>(null);
-	const [btnClicked, setBtnClicked] = useState(false);
+export default function PlayerPage() {
+	const [player, setPlayer] = useState<Player | null>(null);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isFlipped, setIsFlipped] = useState(false);
 
-	const blankImage = DEFAULT_SKATER_MUG;
-
-	const handlePlayerSelect = async (playerId: number) => {
-		// Set loading state and clear previous data
+	const showPlayer = async (playerId: number) => {
 		setIsLoading(true);
-		setPlayerData(null);
-		setImage(null);
-		setCareerStats(null);
-		setBtnClicked(false);
-
+		setPlayer(null);
 		try {
-			// Fetch player data (profile + stats) from backend
-			const playerDataResponse = await fetch(
-				`${baseUrl}/nhl/player-data?playerId=${encodeURIComponent(playerId)}`
-			);
-
-			if (!playerDataResponse.ok) {
-				throw new Error(
-					`Player data fetch failed: ${playerDataResponse.status} ${playerDataResponse.statusText}`
-				);
-			}
-
-			const playerDataJson: PlayerData = await playerDataResponse.json();
-
-			// Preload the image before updating state to ensure everything renders together
-			const imageUrl = playerDataJson.headshotUrl || blankImage;
-			const img = new Image();
-
-			await new Promise<void>((resolve) => {
-				img.onload = () => resolve();
-				img.onerror = () => {
-					resolve();
-				};
-				img.src = imageUrl;
-			});
-
-			// Preload team logo if available
-			if (playerDataJson.team?.logoUrl) {
-				const logoImg = new Image();
-				await new Promise<void>((resolve) => {
-					logoImg.onload = () => resolve();
-					logoImg.onerror = () => resolve();
-					logoImg.src = playerDataJson.team.logoUrl!;
-				});
-			}
-
-			// Update all state at once after images are preloaded
-			setPlayerData(playerDataJson);
-			setImage(imageUrl);
-			setCareerStats(playerDataJson.careerStats);
-			setBtnClicked(true);
-			setIsFlipped(false); // Reset flip state when new player is selected
+			const found = await loadPlayer(playerId);
+			await picturesReady(found);
+			setPlayer(found);
+			setIsFlipped(false);
+		} catch {
+			alert('An unexpected error occurred while fetching player data. Please try again later.');
+		} finally {
 			setIsLoading(false);
-		} catch (err) {
-			setIsLoading(false);
-			alert(
-				'An unexpected error occurred while fetching player data. Please try again later.'
-			);
 		}
 	};
-
-	const isGoalie = playerData?.primary_position === 'G';
-
-	// Default empty data for blank card and stats
-	const defaultImage = blankImage;
-	const defaultPlayerData: PlayerData = {
-		full_name: '',
-		team: {
-			id: null,
-			name: 'NHL Team',
-			alias: '',
-			logoUrl: null
-		},
-		jersey_number: null,
-		primary_position: '',
-		headshotUrl: defaultImage,
-		currentSeason: {
-			regular: null,
-			playoffs: null
-		},
-		last5Seasons: [],
-		careerStats: {
-			totalGamesPlayed: 0,
-			totalGoals: 0,
-			totalAssists: 0,
-			totalPoints: 0,
-			totalPlusMinus: 0,
-			totalWins: 0,
-			totalSOs: 0,
-			totalSVpct: 0,
-			totalGAA: 0
-		}
-	};
-
-	const defaultCareerStats = {
-		totalGamesPlayed: 0,
-		totalGoals: 0,
-		totalAssists: 0,
-		totalPoints: 0,
-		totalPlusMinus: 0,
-		totalWins: 0,
-		totalSOs: 0,
-		totalSVpct: 0,
-		totalGAA: 0
-	};
-
-	// Use actual data if available, otherwise use defaults
-	const displayPlayerData = playerData || defaultPlayerData;
-	const displayImage = image || defaultImage;
-	const displayCareerStats = careerStats || defaultCareerStats;
-	const displayIsGoalie = isGoalie || false;
 
 	return (
 		<div className="app-container">
 			<LoadingScreen loading={isLoading} />
 
 			<div className="search-section">
-				<SearchForm
-					disabled={isLoading}
-					onSearch={() => {}} // Not used anymore, search happens in SearchForm
-					onPlayerSelect={handlePlayerSelect}
-					baseUrl={baseUrl}
-				/>
+				<SearchForm disabled={isLoading} onPlayerSelect={showPlayer} />
 			</div>
 
 			<div className="content-wrapper">
 				{/* Left side - Stats (desktop only) */}
 				<div className="stats-panel-desktop">
-					<StatsPanel
-						playerData={displayPlayerData}
-						careerStats={displayCareerStats}
-						isGoalie={displayIsGoalie}
-					/>
+					<StatsPanel player={player} />
 				</div>
 
-				{/* Right side - Card with flip functionality */}
+				{/* Right side - Card, which phones can flip over for the stats */}
 				<div className="card-panel">
 					<div className={`flip-card-container ${isFlipped ? 'flipped' : ''}`}>
-						{/* Front of card */}
 						<div className="flip-card-front">
-							<CollectibleCard 
-								playerData={displayPlayerData} 
-								image={displayImage}
-								onFlip={() => setIsFlipped(!isFlipped)}
-								isFlipped={isFlipped}
-							/>
+							<CollectibleCard player={player} isFlipped={isFlipped} onFlip={() => setIsFlipped(!isFlipped)} />
 						</div>
-						{/* Back of card - Stats (mobile only) */}
 						<div className="flip-card-back">
 							<div className="flip-back-button-wrapper">
-								<button 
+								<button
 									className="flip-back-button"
 									onClick={() => setIsFlipped(false)}
 									aria-label="Flip back to card"
@@ -184,16 +66,25 @@ export default function PlayerCard({}: Route.ComponentProps) {
 									←
 								</button>
 							</div>
-							<StatsPanel
-								playerData={displayPlayerData}
-								careerStats={displayCareerStats}
-								isGoalie={displayIsGoalie}
-								isInFlipCard={true}
-							/>
+							<StatsPanel player={player} isInFlipCard />
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
 	);
+}
+
+/** Resolves once the card's pictures have loaded or failed, so that it appears complete, or when they take too long. */
+function picturesReady({ headshotUrl, team }: Player): Promise<unknown> {
+	const pictures = [headshotUrl, team?.logoUrl].filter((url) => url != null).map(
+		(url) =>
+			new Promise<void>((resolve) => {
+				const image = new Image();
+				image.onload = image.onerror = () => resolve();
+				image.src = url;
+			})
+	);
+	const longEnough = new Promise((resolve) => setTimeout(resolve, PICTURES_WAIT_MS));
+	return Promise.race([Promise.all(pictures), longEnough]);
 }

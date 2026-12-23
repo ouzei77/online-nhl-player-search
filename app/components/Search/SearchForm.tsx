@@ -1,268 +1,130 @@
-import React, { useState, useRef, useEffect } from 'react';
-import Joi from 'joi';
-import styles from './SearchForm.module.css';
+import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import type { Candidate } from '../../../shared/player';
+import { findPlayers, problemWithName } from '../../player-client';
 import PlayerDropdown from './PlayerDropdown';
+import styles from './SearchForm.module.css';
 
-// Joi schema for input validation (allows letters of any alphabet, e.g. in "Nečas")
-const nameSchema = Joi.string()
-	.pattern(/^[\p{L}\p{M}\s.'’-]+$/u)
-	.min(3)
-	.max(30)
-	.required()
-	.messages({
-		'string.pattern.base':
-			'Player name must contain only letters (including accents), spaces, periods, apostrophes, and hyphens.',
-		'string.min': 'Player name must be at least 3 characters long.',
-		'string.max': 'Player name must be at most 30 characters long.',
-		'any.required': 'Player name is required.',
-		'string.empty': 'Player name cannot be empty.'
-	});
-
-interface PlayerCandidate {
-	playerId: number;
-	fullName: string;
-	teamId: number | null;
-	teamName: string | null;
-}
+const SUGGEST_AFTER_MS = 300;
+const NOBODY_FOUND = 'No players found matching your search.';
 
 interface SearchFormProps {
 	disabled: boolean;
-	onSearch: (trimmedName: string) => void;
 	onPlayerSelect: (playerId: number) => void;
-	baseUrl?: string;
 }
 
-export default function SearchForm({
-	disabled,
-	onSearch,
-	onPlayerSelect,
-	baseUrl = ''
-}: SearchFormProps) {
+export default function SearchForm({ disabled, onPlayerSelect }: SearchFormProps) {
 	const [value, setValue] = useState('');
-	const [candidates, setCandidates] = useState<PlayerCandidate[]>([]);
-	const [showDropdown, setShowDropdown] = useState(false);
-	const [isSearching, setIsSearching] = useState(false);
+	/** The players offered under the field; empty means the list is closed */
+	const [candidates, setCandidates] = useState<Candidate[]>([]);
 	const [selectedIndex, setSelectedIndex] = useState(-1);
-	const searchDivRef = useRef<HTMLDivElement>(null);
-	const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+	const [isSearching, setIsSearching] = useState(false);
+	const formRef = useRef<HTMLDivElement>(null);
+	const suggestTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+	const lookup = useRef<AbortController>(undefined);
 
-	// Fetch candidates for dropdown (called while typing)
-	const fetchCandidates = async (searchTerm: string) => {
-		const trimmed = searchTerm.trim();
-		
-		// Basic validation - at least 2 characters for suggestions
-		if (trimmed.length < 2) {
-			setCandidates([]);
-			setShowDropdown(false);
-			return;
-		}
-
-		setIsSearching(true);
-		try {
-			const searchResponse = await fetch(
-				`${baseUrl}/nhl/search-player?name=${encodeURIComponent(trimmed)}`
-			);
-
-			if (!searchResponse.ok) {
-				if (searchResponse.status === 404) {
-					setCandidates([]);
-					setShowDropdown(false);
-					return;
-				}
-				// Don't show error for autocomplete failures
-				setCandidates([]);
-				setShowDropdown(false);
-				return;
-			}
-
-			const searchData = await searchResponse.json();
-			const foundCandidates = searchData.candidates || [];
-
-			if (foundCandidates.length === 0) {
-				setCandidates([]);
-				setShowDropdown(false);
-			} else {
-				// Show dropdown with candidates
-				setCandidates(foundCandidates);
-				setShowDropdown(true);
-				setSelectedIndex(-1);
-			}
-		} catch (err) {
-			// Don't show error for autocomplete failures
-			setCandidates([]);
-			setShowDropdown(false);
-		} finally {
-			setIsSearching(false);
-		}
-	};
-
-	// Perform actual search (called from Search button)
-	const performSearch = async (searchTerm: string) => {
-		const trimmed = searchTerm.trim();
-		
-		// Validate input
-		const { error } = nameSchema.validate(trimmed);
-		if (error) {
-			alert(error.details[0].message);
-			return;
-		}
-
-		// Basic validation - at least 2 characters
-		if (trimmed.length < 2) {
-			alert('Please enter at least 2 characters to search.');
-			return;
-		}
-
-		setIsSearching(true);
-		try {
-			const searchResponse = await fetch(
-				`${baseUrl}/nhl/search-player?name=${encodeURIComponent(trimmed)}`
-			);
-
-			if (!searchResponse.ok) {
-				if (searchResponse.status === 404) {
-					alert('No players found matching your search.');
-					setCandidates([]);
-					setShowDropdown(false);
-					return;
-				}
-				throw new Error(
-					`Search failed: ${searchResponse.status} ${searchResponse.statusText}`
-				);
-			}
-
-			const searchData = await searchResponse.json();
-			const foundCandidates = searchData.candidates || [];
-
-			if (foundCandidates.length === 0) {
-				alert('No players found matching your search.');
-				setCandidates([]);
-				setShowDropdown(false);
-			} else if (foundCandidates.length === 1) {
-				// If only one result, select it automatically
-				onPlayerSelect(foundCandidates[0].playerId);
-				setCandidates([]);
-				setShowDropdown(false);
-				setValue(foundCandidates[0].fullName);
-			} else {
-				// Show dropdown with multiple candidates
-				setCandidates(foundCandidates);
-				setShowDropdown(true);
-				setSelectedIndex(-1);
-			}
-		} catch (err) {
-			alert('An error occurred while searching. Please try again.');
-			setCandidates([]);
-			setShowDropdown(false);
-		} finally {
-			setIsSearching(false);
-		}
-	};
-
-	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		const newValue = e.target.value;
-		setValue(newValue);
-		setSelectedIndex(-1); // Reset selection when typing
-
-		// Clear previous debounce timer
-		if (debounceTimerRef.current) {
-			clearTimeout(debounceTimerRef.current);
-		}
-
-		// Debounce candidate fetching - wait 300ms after user stops typing
-		debounceTimerRef.current = setTimeout(() => {
-			fetchCandidates(newValue);
-		}, 300);
-	};
-
-	const handleSearch = () => {
-		// Clear debounce timer and perform search immediately
-		if (debounceTimerRef.current) {
-			clearTimeout(debounceTimerRef.current);
-		}
-		performSearch(value.trim());
-	};
-
-	const handlePlayerSelect = (playerId: number, fullName: string) => {
-		onPlayerSelect(playerId);
-		setCandidates([]);
-		setShowDropdown(false);
-		setValue(fullName);
+	const offer = (players: Candidate[]) => {
+		setCandidates(players);
 		setSelectedIndex(-1);
 	};
 
-	const handleCloseDropdown = () => {
-		setShowDropdown(false);
-		setCandidates([]);
+	/** Drops whatever was being looked up, so that only the newest answer counts. */
+	const forgetLookups = () => {
+		clearTimeout(suggestTimer.current);
+		lookup.current?.abort();
 	};
 
-	const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+	/** Asks for players; null when something newer has taken over in the meantime. */
+	const lookUp = async (name: string): Promise<Candidate[] | null> => {
+		const mine = (lookup.current = new AbortController());
+		try {
+			const players = await findPlayers(name, mine.signal);
+			return mine.signal.aborted ? null : players;
+		} catch (error) {
+			if (mine.signal.aborted) return null;
+			throw error;
+		}
+	};
+
+	const suggest = async (name: string) => {
+		try {
+			const players = await lookUp(name);
+			if (players) offer(players);
+		} catch {
+			offer([]); // Suggestions are a convenience: their failures aren't worth an alert
+		}
+	};
+
+	const search = async () => {
+		forgetLookups();
+		const name = value.trim();
+		const problem = problemWithName(name);
+		if (problem) return alert(problem);
+
+		setIsSearching(true);
+		try {
+			const players = await lookUp(name);
+			if (players?.length === 1) choose(players[0]);
+			else if (players) offer(players);
+			if (players?.length === 0) alert(NOBODY_FOUND);
+		} catch {
+			offer([]);
+			alert('An error occurred while searching. Please try again.');
+		} finally {
+			setIsSearching(false);
+		}
+	};
+
+	const choose = ({ playerId, fullName }: Candidate) => {
+		forgetLookups();
+		offer([]);
+		setValue(fullName);
+		onPlayerSelect(playerId);
+	};
+
+	const type = (text: string) => {
+		forgetLookups();
+		setValue(text);
+		setSelectedIndex(-1);
+		const name = text.trim();
+		if (name.length < 2) offer([]);
+		else suggestTimer.current = setTimeout(() => suggest(name), SUGGEST_AFTER_MS);
+	};
+
+	const handleKeyDown = (e: KeyboardEvent) => {
 		if (e.key === 'Enter') {
 			e.preventDefault();
-			// If a suggestion is selected, select it; otherwise perform search
-			if (showDropdown && selectedIndex >= 0 && selectedIndex < candidates.length) {
-				const selectedCandidate = candidates[selectedIndex];
-				handlePlayerSelect(selectedCandidate.playerId, selectedCandidate.fullName);
-			} else {
-				handleSearch();
-			}
+			if (candidates[selectedIndex]) choose(candidates[selectedIndex]);
+			else search();
 		} else if (e.key === 'Escape') {
-			setShowDropdown(false);
-			setCandidates([]);
-			setSelectedIndex(-1);
+			offer([]);
 		} else if (e.key === 'ArrowDown') {
 			e.preventDefault();
-			if (showDropdown && candidates.length > 0) {
-				setSelectedIndex((prev) => 
-					prev < candidates.length - 1 ? prev + 1 : prev
-				);
-			}
+			setSelectedIndex(Math.min(selectedIndex + 1, candidates.length - 1));
 		} else if (e.key === 'ArrowUp') {
 			e.preventDefault();
-			if (showDropdown && candidates.length > 0) {
-				setSelectedIndex((prev) => 
-					prev > 0 ? prev - 1 : -1
-				);
-			}
+			setSelectedIndex(Math.max(selectedIndex - 1, -1));
 		}
 	};
 
-	// Cleanup debounce timer on unmount
+	useEffect(() => forgetLookups, []);
+
+	const isOpen = candidates.length > 0;
 	useEffect(() => {
-		return () => {
-			if (debounceTimerRef.current) {
-				clearTimeout(debounceTimerRef.current);
-			}
+		if (!isOpen) return;
+		const closeFromOutside = (e: MouseEvent) => {
+			if (!formRef.current?.contains(e.target as Node)) offer([]);
 		};
-	}, []);
-
-	// Close dropdown when clicking outside
-	useEffect(() => {
-		const handleClickOutside = (event: MouseEvent) => {
-			if (
-				searchDivRef.current &&
-				!searchDivRef.current.contains(event.target as Node)
-			) {
-				setShowDropdown(false);
-			}
-		};
-
-		if (showDropdown) {
-			document.addEventListener('mousedown', handleClickOutside);
-		}
-
-		return () => {
-			document.removeEventListener('mousedown', handleClickOutside);
-		};
-	}, [showDropdown]);
+		document.addEventListener('mousedown', closeFromOutside);
+		return () => document.removeEventListener('mousedown', closeFromOutside);
+	}, [isOpen]);
 
 	return (
-		<div className={styles.searchDiv} ref={searchDivRef}>
+		<div className={styles.searchDiv} ref={formRef}>
 			<input
 				type="text"
 				placeholder="Player name"
 				value={value}
-				onChange={handleInputChange}
+				onChange={(e) => type(e.target.value)}
 				onKeyDown={handleKeyDown}
 				className={styles.playerInput}
 				disabled={disabled}
@@ -270,19 +132,12 @@ export default function SearchForm({
 			<button
 				type="button"
 				className={styles.searchButton}
-				onClick={handleSearch}
+				onClick={search}
 				disabled={disabled || isSearching}
 			>
 				{isSearching ? '...' : 'Search'}
 			</button>
-			{showDropdown && candidates.length > 0 && (
-				<PlayerDropdown
-					candidates={candidates}
-					onSelect={handlePlayerSelect}
-					onClose={handleCloseDropdown}
-					selectedIndex={selectedIndex}
-				/>
-			)}
+			{isOpen && <PlayerDropdown candidates={candidates} selectedIndex={selectedIndex} onSelect={choose} />}
 		</div>
 	);
 }

@@ -1,74 +1,38 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import type { Candidate } from '../../../shared/player';
 import styles from './PlayerDropdown.module.css';
 
-interface PlayerCandidate {
-	playerId: number;
-	fullName: string;
-	teamId: number | null;
-	teamName: string | null;
-}
-
 interface PlayerDropdownProps {
-	candidates: PlayerCandidate[];
-	onSelect: (playerId: number, fullName: string) => void;
-	onClose: () => void;
+	candidates: Candidate[];
+	/** The one picked with the arrow keys, or -1 */
 	selectedIndex: number;
+	onSelect: (candidate: Candidate) => void;
 }
 
-export default function PlayerDropdown({
-	candidates,
-	onSelect,
-	onClose,
-	selectedIndex
-}: PlayerDropdownProps) {
-	const listRef = useRef<HTMLUListElement>(null);
-	const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
+export default function PlayerDropdown({ candidates, selectedIndex, onSelect }: PlayerDropdownProps) {
+	const selectedRef = useRef<HTMLLIElement>(null);
 
-	// Scroll selected item into view when selectedIndex changes
 	useEffect(() => {
-		if (selectedIndex >= 0 && itemRefs.current[selectedIndex] && listRef.current) {
-			const selectedItem = itemRefs.current[selectedIndex];
-			const list = listRef.current;
-			
-			const itemTop = selectedItem.offsetTop;
-			const itemBottom = itemTop + selectedItem.offsetHeight;
-			const listTop = list.scrollTop;
-			const listBottom = listTop + list.clientHeight;
-
-			if (itemTop < listTop) {
-				// Item is above visible area, scroll up
-				list.scrollTop = itemTop;
-			} else if (itemBottom > listBottom) {
-				// Item is below visible area, scroll down
-				list.scrollTop = itemBottom - list.clientHeight;
-			}
-		}
+		selectedRef.current?.scrollIntoView({ block: 'nearest' });
 	}, [selectedIndex]);
-
-	if (!candidates || candidates.length === 0) {
-		return null;
-	}
 
 	return (
 		<div className={styles.dropdown}>
-			<ul className={styles.dropdownList} ref={listRef}>
-				{candidates.map((candidate, index) => (
-					<li
-						key={candidate.playerId}
-						ref={(el) => {
-							itemRefs.current[index] = el;
-						}}
-						className={`${styles.dropdownItem} ${
-							index === selectedIndex ? styles.dropdownItemActive : ''
-						}`}
-						onClick={() => onSelect(candidate.playerId, candidate.fullName)}
-					>
-						<div className={styles.playerName}>{candidate.fullName}</div>
-						{candidate.teamName && (
-							<div className={styles.teamName}>{candidate.teamName}</div>
-						)}
-					</li>
-				))}
+			<ul className={styles.dropdownList}>
+				{candidates.map((candidate, index) => {
+					const isSelected = index === selectedIndex;
+					return (
+						<li
+							key={candidate.playerId}
+							ref={isSelected ? selectedRef : undefined}
+							className={`${styles.dropdownItem} ${isSelected ? styles.dropdownItemActive : ''}`}
+							onClick={() => onSelect(candidate)}
+						>
+							<div className={styles.playerName}>{candidate.fullName}</div>
+							{candidate.teamName && <div className={styles.teamName}>{candidate.teamName}</div>}
+						</li>
+					);
+				})}
 			</ul>
 		</div>
 	);

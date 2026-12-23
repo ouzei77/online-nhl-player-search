@@ -15,7 +15,6 @@
 	},
 	"dependencies": {
 		"isbot": "5.1.32",
-		"joi": "^17.13.3",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0",
 		"react-router": "7.18.8"
@@ -24,9 +23,13 @@
 		"@cloudflare/vite-plugin": "1.15.3",
 		"@react-router/dev": "7.18.8",
 		"@tailwindcss/vite": "4.1.17",
+		"@testing-library/dom": "10.4.2",
+		"@testing-library/react": "16.3.3",
+		"@testing-library/user-event": "14.6.15",
 		"@types/node": "24.10.1",
 		"@types/react": "^19.0.0",
 		"@types/react-dom": "^19.0.0",
+		"jsdom": "26.1.0",
 		"tailwindcss": "4.1.17",
 		"typescript": "5.9.3",
 		"vite": "^6.0.0",
@@ -38,11 +41,11 @@
 	"scripts": {
 		"build": "react-router build",
 		"cf-typegen": "wrangler types && react-router typegen",
-		"check": "tsc && react-router build && wrangler deploy --dry-run",
-		"deploy": "wrangler deploy",
+		"check": "npm run typecheck && npm test && react-router build && wrangler deploy --dry-run",
+		"deploy": "react-router build && wrangler deploy",
 		"dev": "react-router dev",
 		"preview": "npm run build && vite preview",
-		"typecheck": "npm run typegen && tsc -b",
+		"typecheck": "react-router typegen && tsc -b",
 		"test": "vitest run"
 	},
 	"type": "module"

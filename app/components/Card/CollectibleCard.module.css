@@ -342,200 +342,200 @@
 	text-shadow: 1px 1px 0px #000000;
 }
 
-/* Team color themes */
-.anaheim-ducks {
+/* Team color themes, named by the NHL's abbreviation */
+.ANA {
 	--team-primary: #f47a38;
 	--team-secondary: #000000;
 	--team-accent: #b9975b;
 }
 
-.arizona-coyotes {
+.ARI {
 	--team-primary: #8c2633;
 	--team-secondary: #000000;
 	--team-accent: #e2d6b5;
 }
 
-.boston-bruins {
+.BOS {
 	--team-primary: #ffb81c;
 	--team-secondary: #000000;
 	--team-accent: #ffffff;
 }
 
-.buffalo-sabres {
+.BUF {
 	--team-primary: #fcb514;
 	--team-secondary: #002654;
 	--team-accent: #adafaa;
 }
 
-.calgary-flames {
+.CGY {
 	--team-primary: #c8102e;
 	--team-secondary: #000000;
 	--team-accent: #f1be48;
 }
 
-.carolina-hurricanes {
+.CAR {
 	--team-primary: #cc0000;
 	--team-secondary: #000000;
 	--team-accent: #a2aaad;
 }
 
-.chicago-blackhawks {
+.CHI {
 	--team-primary: #cf0a2c;
 	--team-secondary: #000000;
 	--team-accent: #ffd100;
 }
 
-.colorado-avalanche {
+.COL {
 	--team-primary: #6f263d;
 	--team-secondary: #236192;
 	--team-accent: #a2aaad;
 }
 
-.columbus-blue-jackets {
+.CBJ {
 	--team-primary: #ce1126;
 	--team-secondary: #002654;
 	--team-accent: #a4a9ad;
 }
 
-.dallas-stars {
+.DAL {
 	--team-primary: #006847;
 	--team-secondary: #000000;
 	--team-accent: #8f8f8c;
 }
 
-.detroit-red-wings {
+.DET {
 	--team-primary: #ce1126;
 	--team-secondary: #000000;
 	--team-accent: #ffffff;
 }
 
-.edmonton-oilers {
+.EDM {
 	--team-primary: #ff4c00;
 	--team-secondary: #041e42;
 	--team-accent: #ffffff;
 }
 
-.florida-panthers {
+.FLA {
 	--team-primary: #c8102e;
 	--team-secondary: #041e42;
 	--team-accent: #b9975b;
 }
 
-.los-angeles-kings {
+.LAK {
 	--team-primary: #a2aaad;
 	--team-secondary: #111111;
 	--team-accent: #ffffff;
 }
 
-.minnesota-wild {
+.MIN {
 	--team-primary: #154734;
 	--team-secondary: #a6192e;
 	--team-accent: #eaaa00;
 }
 
-.montreal-canadiens {
+.MTL {
 	--team-primary: #af1e2d;
 	--team-secondary: #192168;
 	--team-accent: #ffffff;
 }
 
-.nashville-predators {
+.NSH {
 	--team-primary: #ffb81c;
 	--team-secondary: #041e42;
 	--team-accent: #ffffff;
 }
 
-.new-jersey-devils {
+.NJD {
 	--team-primary: #ce1126;
 	--team-secondary: #000000;
 	--team-accent: #ffffff;
 }
 
-.new-york-islanders {
+.NYI {
 	--team-primary: #f47d30;
 	--team-secondary: #00539b;
 	--team-accent: #ffffff;
 }
 
-.new-york-rangers {
+.NYR {
 	--team-primary: #0038a8;
 	--team-secondary: #ce1126;
 	--team-accent: #ffffff;
 }
 
-.ottawa-senators {
+.OTT {
 	--team-primary: #c52032;
 	--team-secondary: #000000;
 	--team-accent: #c69214;
 }
 
-.philadelphia-flyers {
+.PHI {
 	--team-primary: #f74902;
 	--team-secondary: #000000;
 	--team-accent: #ffffff;
 }
 
-.pittsburgh-penguins {
+.PIT {
 	--team-primary: #fcb514;
 	--team-secondary: #000000;
 	--team-accent: #ffffff;
 }
 
-.san-jose-sharks {
+.SJS {
 	--team-primary: #006d75;
 	--team-secondary: #000000;
 	--team-accent: #ea7200;
 }
 
-.seattle-kraken {
+.SEA {
 	--team-primary: #99d9d9;
 	--team-secondary: #001628;
 	--team-accent: #e9072b;
 }
 
-.st-louis-blues {
+.STL {
 	--team-primary: #ffb81c;
 	--team-secondary: #002f87;
 	--team-accent: #041e42;
 }
 
-.tampa-bay-lightning {
+.TBL {
 	--team-primary: #002868;
 	--team-secondary: #000000;
 	--team-accent: #ffffff;
 }
 
-.toronto-maple-leafs {
+.TOR {
 	--team-primary: #00205b;
 	--team-secondary: #00205b;
 	--team-accent: #ffffff;
 }
 
-.utah-mammoth {
+.UTA {
 	--team-primary: #69b3e7;
 	--team-secondary: #010101;
 	--team-accent: #ffffff;
 }
 
-.vancouver-canucks {
+.VAN {
 	--team-primary: #00205b;
 	--team-secondary: #00843d;
 	--team-accent: #ffffff;
 }
 
-.vegas-golden-knights {
+.VGK {
 	--team-primary: #b4975a;
 	--team-secondary: #333f42;
 	--team-accent: #c8102e;
 }
 
-.washington-capitals {
+.WSH {
 	--team-primary: #c8102e;
 	--team-secondary: #041e42;
 	--team-accent: #ffffff;
 }
 
-.winnipeg-jets {
+.WPG {
 	--team-primary: #004c97;
 	--team-secondary: #041e42;
 	--team-accent: #ac162c;
