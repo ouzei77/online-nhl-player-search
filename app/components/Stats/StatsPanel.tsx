@@ -148,7 +148,7 @@ const SeasonHistoryTable = ({ seasons, isGoalie, isInFlipCard = false }: SeasonH
 								const regularRow = (
 									<tr key={`regular-${idx}`} className={styles.regularRow}>
 										<td className={styles.seasonLabelCombined}>
-											{seasonStr} REG{teamAbbrev ? ` ${teamAbbrev}` : ''}
+											{seasonStr} REG <span>{teamAbbrev}</span>
 										</td>
 										{!isGoalie ? (
 											<>
@@ -187,7 +187,7 @@ const SeasonHistoryTable = ({ seasons, isGoalie, isInFlipCard = false }: SeasonH
 								const playoffsRow = (
 									<tr key={`playoffs-${idx}`} className={styles.playoffsRow}>
 										<td className={styles.seasonLabelCombined}>
-											{seasonStr} PO{teamAbbrev ? ` ${teamAbbrev}` : ''}
+											{seasonStr} PO <span>{season.playoffTeam || teamAbbrev}</span>
 										</td>
 										{!isGoalie ? (
 											<>

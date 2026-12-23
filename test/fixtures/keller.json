@@ -1,0 +1,424 @@
+{
+	"playerId": 8479343,
+	"isActive": true,
+	"currentTeamId": 68,
+	"currentTeamAbbrev": "UTA",
+	"fullTeamName": {
+		"default": "Utah Mammoth",
+		"fr": "Mammoth de l'Utah"
+	},
+	"teamCommonName": {
+		"default": "Mammoth"
+	},
+	"firstName": {
+		"default": "Clayton"
+	},
+	"lastName": {
+		"default": "Keller"
+	},
+	"sweaterNumber": 9,
+	"position": "R",
+	"headshot": "https://assets.nhle.com/mugs/nhl/20262027/UTA/8479343.png",
+	"teamLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+	"playerSlug": "clayton-keller-8479343",
+	"featuredStats": {
+		"season": 20262027,
+		"regularSeason": {
+			"subSeason": {
+				"assists": 31,
+				"gameWinningGoals": 0,
+				"gamesPlayed": 38,
+				"goals": 8,
+				"otGoals": 0,
+				"pim": 26,
+				"plusMinus": -10,
+				"points": 39,
+				"powerPlayGoals": 2,
+				"powerPlayPoints": 22,
+				"shootingPctg": 0.090909,
+				"shorthandedGoals": 0,
+				"shorthandedPoints": 0,
+				"shots": 88
+			},
+			"career": {
+				"assists": 405,
+				"gameWinningGoals": 34,
+				"gamesPlayed": 721,
+				"goals": 230,
+				"otGoals": 11,
+				"pim": 295,
+				"plusMinus": -62,
+				"points": 635,
+				"powerPlayGoals": 48,
+				"powerPlayPoints": 212,
+				"shootingPctg": 0.12240000000000001,
+				"shorthandedGoals": 2,
+				"shorthandedPoints": 4,
+				"shots": 1879
+			}
+		}
+	},
+	"careerTotals": {
+		"regularSeason": {
+			"assists": 405,
+			"avgToi": "18:42",
+			"faceoffWinningPctg": 0.40409999999999996,
+			"gameWinningGoals": 34,
+			"gamesPlayed": 721,
+			"goals": 230,
+			"otGoals": 11,
+			"pim": 295,
+			"plusMinus": -62,
+			"points": 635,
+			"powerPlayGoals": 48,
+			"powerPlayPoints": 212,
+			"shootingPctg": 0.12240000000000001,
+			"shorthandedGoals": 2,
+			"shorthandedPoints": 4,
+			"shots": 1879
+		},
+		"playoffs": {
+			"assists": 7,
+			"avgToi": "18:54",
+			"faceoffWinningPctg": 0.0,
+			"gameWinningGoals": 0,
+			"gamesPlayed": 15,
+			"goals": 5,
+			"otGoals": 0,
+			"pim": 0,
+			"plusMinus": 2,
+			"points": 12,
+			"powerPlayGoals": 1,
+			"powerPlayPoints": 2,
+			"shootingPctg": 0.1315,
+			"shorthandedGoals": 0,
+			"shorthandedPoints": 0,
+			"shots": 38
+		}
+	},
+	"seasonTotals": [
+		{
+			"assists": 21,
+			"avgToi": "16:40",
+			"faceoffWinningPctg": 0.4634,
+			"gameTypeId": 2,
+			"gameWinningGoals": 3,
+			"gamesPlayed": 56,
+			"goals": 14,
+			"leagueAbbrev": "NHL",
+			"otGoals": 0,
+			"pim": 18,
+			"plusMinus": -5,
+			"points": 35,
+			"powerPlayGoals": 4,
+			"powerPlayPoints": 10,
+			"season": 20202021,
+			"sequence": 1,
+			"shootingPctg": 0.113,
+			"shorthandedGoals": 0,
+			"shorthandedPoints": 0,
+			"shots": 124,
+			"teamCommonName": {
+				"default": "Coyotes"
+			},
+			"teamName": {
+				"default": "Arizona Coyotes",
+				"fr": "Coyotes de l'Arizona"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Arizona",
+				"fr": "de l'Arizona"
+			}
+		},
+		{
+			"assists": 35,
+			"avgToi": "20:08",
+			"faceoffWinningPctg": 0.426471,
+			"gameTypeId": 2,
+			"gameWinningGoals": 2,
+			"gamesPlayed": 67,
+			"goals": 28,
+			"leagueAbbrev": "NHL",
+			"otGoals": 2,
+			"pim": 28,
+			"plusMinus": 3,
+			"points": 63,
+			"powerPlayGoals": 5,
+			"powerPlayPoints": 11,
+			"season": 20212022,
+			"sequence": 1,
+			"shootingPctg": 0.158,
+			"shorthandedGoals": 1,
+			"shorthandedPoints": 2,
+			"shots": 177,
+			"teamCommonName": {
+				"default": "Coyotes"
+			},
+			"teamName": {
+				"default": "Arizona Coyotes",
+				"fr": "Coyotes de l'Arizona"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Arizona",
+				"fr": "de l'Arizona"
+			}
+		},
+		{
+			"assists": 49,
+			"avgToi": "20:45",
+			"faceoffWinningPctg": 0.349206,
+			"gameTypeId": 2,
+			"gameWinningGoals": 4,
+			"gamesPlayed": 82,
+			"goals": 37,
+			"leagueAbbrev": "NHL",
+			"otGoals": 2,
+			"pim": 49,
+			"plusMinus": -2,
+			"points": 86,
+			"powerPlayGoals": 6,
+			"powerPlayPoints": 20,
+			"season": 20222023,
+			"sequence": 1,
+			"shootingPctg": 0.165919,
+			"shorthandedGoals": 1,
+			"shorthandedPoints": 1,
+			"shots": 223,
+			"teamCommonName": {
+				"default": "Coyotes"
+			},
+			"teamName": {
+				"default": "Arizona Coyotes",
+				"fr": "Coyotes de l'Arizona"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Arizona",
+				"fr": "de l'Arizona"
+			}
+		},
+		{
+			"assists": 43,
+			"avgToi": "19:15",
+			"faceoffWinningPctg": 0.461538,
+			"gameTypeId": 2,
+			"gameWinningGoals": 4,
+			"gamesPlayed": 78,
+			"goals": 33,
+			"leagueAbbrev": "NHL",
+			"otGoals": 0,
+			"pim": 32,
+			"plusMinus": -20,
+			"points": 76,
+			"powerPlayGoals": 9,
+			"powerPlayPoints": 30,
+			"season": 20232024,
+			"sequence": 1,
+			"shootingPctg": 0.144737,
+			"shorthandedGoals": 0,
+			"shorthandedPoints": 0,
+			"shots": 228,
+			"teamCommonName": {
+				"default": "Coyotes"
+			},
+			"teamName": {
+				"default": "Arizona Coyotes",
+				"fr": "Coyotes de l'Arizona"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Arizona",
+				"fr": "de l'Arizona"
+			}
+		},
+		{
+			"assists": 60,
+			"avgToi": "19:07",
+			"faceoffWinningPctg": 0.333333,
+			"gameTypeId": 2,
+			"gameWinningGoals": 5,
+			"gamesPlayed": 81,
+			"goals": 30,
+			"leagueAbbrev": "NHL",
+			"otGoals": 1,
+			"pim": 28,
+			"plusMinus": -12,
+			"points": 90,
+			"powerPlayGoals": 10,
+			"powerPlayPoints": 37,
+			"season": 20242025,
+			"sequence": 1,
+			"shootingPctg": 0.137615,
+			"shorthandedGoals": 0,
+			"shorthandedPoints": 0,
+			"shots": 218,
+			"teamCommonName": {
+				"default": "Utah Hockey Club",
+				"fr": "Club de hockey de l'Utah"
+			},
+			"teamName": {
+				"default": "Utah Hockey Club",
+				"fr": "Club de hockey de l'Utah"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Utah",
+				"fr": "de l'Utah"
+			}
+		},
+		{
+			"assists": 7,
+			"gameTypeId": 2,
+			"gamesPlayed": 10,
+			"goals": 3,
+			"leagueAbbrev": "WC",
+			"pim": 2,
+			"plusMinus": 3,
+			"points": 10,
+			"season": 20242025,
+			"sequence": 11,
+			"teamName": {
+				"default": "USA"
+			}
+		},
+		{
+			"assists": 2,
+			"gameTypeId": 2,
+			"gamesPlayed": 1,
+			"goals": 0,
+			"leagueAbbrev": "International",
+			"points": 2,
+			"season": 20242025,
+			"sequence": 12,
+			"teamName": {
+				"default": "Team USA"
+			}
+		},
+		{
+			"assists": 62,
+			"avgToi": "19:05",
+			"faceoffWinningPctg": 0.382353,
+			"gameTypeId": 2,
+			"gameWinningGoals": 6,
+			"gamesPlayed": 82,
+			"goals": 26,
+			"leagueAbbrev": "NHL",
+			"otGoals": 4,
+			"pim": 38,
+			"plusMinus": 21,
+			"points": 88,
+			"powerPlayGoals": 3,
+			"powerPlayPoints": 27,
+			"season": 20252026,
+			"sequence": 1,
+			"shootingPctg": 0.115556,
+			"shorthandedGoals": 0,
+			"shorthandedPoints": 0,
+			"shots": 225,
+			"teamCommonName": {
+				"default": "Mammoth"
+			},
+			"teamName": {
+				"default": "Utah Mammoth",
+				"fr": "Mammoth de l'Utah"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Utah",
+				"fr": "de l'Utah"
+			}
+		},
+		{
+			"assists": 0,
+			"avgToi": "4:46",
+			"gameTypeId": 2,
+			"gameWinningGoals": 0,
+			"gamesPlayed": 4,
+			"goals": 0,
+			"leagueAbbrev": "OG",
+			"otGoals": 0,
+			"pim": 0,
+			"plusMinus": 0,
+			"points": 0,
+			"powerPlayGoals": 0,
+			"season": 20252026,
+			"sequence": 11,
+			"shorthandedGoals": 0,
+			"shots": 0,
+			"teamCommonName": {
+				"default": "USA",
+				"es": "Estados Unidos",
+				"fi": "Yhdysvaltojen",
+				"fr": "États-Unis"
+			},
+			"teamName": {
+				"default": "USA"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": ""
+			}
+		},
+		{
+			"assists": 4,
+			"avgToi": "21:29",
+			"faceoffWinningPctg": 0.0,
+			"gameTypeId": 3,
+			"gameWinningGoals": 0,
+			"gamesPlayed": 6,
+			"goals": 1,
+			"leagueAbbrev": "NHL",
+			"otGoals": 0,
+			"pim": 0,
+			"plusMinus": 1,
+			"points": 5,
+			"powerPlayGoals": 0,
+			"powerPlayPoints": 1,
+			"season": 20252026,
+			"sequence": 1,
+			"shootingPctg": 0.047619,
+			"shorthandedGoals": 0,
+			"shorthandedPoints": 0,
+			"shots": 21,
+			"teamCommonName": {
+				"default": "Mammoth"
+			},
+			"teamName": {
+				"default": "Utah Mammoth",
+				"fr": "Mammoth de l'Utah"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Utah",
+				"fr": "de l'Utah"
+			}
+		},
+		{
+			"assists": 31,
+			"avgToi": "19:04",
+			"faceoffWinningPctg": 0.0,
+			"gameTypeId": 2,
+			"gameWinningGoals": 0,
+			"gamesPlayed": 38,
+			"goals": 8,
+			"leagueAbbrev": "NHL",
+			"otGoals": 0,
+			"pim": 26,
+			"plusMinus": -10,
+			"points": 39,
+			"powerPlayGoals": 2,
+			"powerPlayPoints": 22,
+			"season": 20262027,
+			"sequence": 1,
+			"shootingPctg": 0.090909,
+			"shorthandedGoals": 0,
+			"shorthandedPoints": 0,
+			"shots": 88,
+			"teamCommonName": {
+				"default": "Mammoth"
+			},
+			"teamName": {
+				"default": "Utah Mammoth",
+				"fr": "Mammoth de l'Utah"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Utah",
+				"fr": "de l'Utah"
+			}
+		}
+	]
+}

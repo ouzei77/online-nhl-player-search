@@ -1,0 +1,375 @@
+{
+	"hughes": [
+		{
+			"playerId": "8481559",
+			"name": "Jack Hughes",
+			"positionCode": "C",
+			"teamId": "1",
+			"teamAbbrev": "NJD",
+			"active": true
+		},
+		{
+			"playerId": "8486171",
+			"name": "T.J. Hughes",
+			"positionCode": "R",
+			"teamId": "21",
+			"teamAbbrev": "COL",
+			"active": true
+		},
+		{
+			"playerId": "8478888",
+			"name": "Cameron Hughes",
+			"positionCode": "C",
+			"teamId": "25",
+			"teamAbbrev": "DAL",
+			"active": true
+		},
+		{
+			"playerId": "8482684",
+			"name": "Luke Hughes",
+			"positionCode": "D",
+			"teamId": "1",
+			"teamAbbrev": "NJD",
+			"active": true
+		},
+		{
+			"playerId": "8480800",
+			"name": "Quinn Hughes",
+			"positionCode": "D",
+			"teamId": "30",
+			"teamAbbrev": "MIN",
+			"active": true
+		}
+	],
+	"smith": [
+		{
+			"playerId": "8484395",
+			"name": "Konnor Smith",
+			"positionCode": "D",
+			"teamId": "24",
+			"teamAbbrev": "ANA",
+			"active": true
+		},
+		{
+			"playerId": "8482062",
+			"name": "Cole Smith",
+			"positionCode": "R",
+			"teamId": "16",
+			"teamAbbrev": "CHI",
+			"active": true
+		},
+		{
+			"playerId": "8484540",
+			"name": "Blake Smith",
+			"positionCode": "D",
+			"teamId": "10",
+			"teamAbbrev": "TOR",
+			"active": true
+		},
+		{
+			"playerId": "8484862",
+			"name": "Tarin Smith",
+			"positionCode": "D",
+			"teamId": "24",
+			"teamAbbrev": "ANA",
+			"active": true
+		},
+		{
+			"playerId": "8485361",
+			"name": "Jackson Smith",
+			"positionCode": "D",
+			"teamId": "29",
+			"teamAbbrev": "CBJ",
+			"active": true
+		},
+		{
+			"playerId": "8482514",
+			"name": "Jack Smith",
+			"positionCode": "C",
+			"teamId": "8",
+			"teamAbbrev": "MTL",
+			"active": true
+		},
+		{
+			"playerId": "8484227",
+			"name": "Will Smith",
+			"positionCode": "C",
+			"teamId": "28",
+			"teamAbbrev": "SJS",
+			"active": true
+		}
+	],
+	"jack hughes": [
+		{
+			"playerId": "8481559",
+			"name": "Jack Hughes",
+			"positionCode": "C",
+			"teamId": "1",
+			"teamAbbrev": "NJD",
+			"active": true
+		},
+		{
+			"playerId": "8478403",
+			"name": "Jack Eichel",
+			"positionCode": "C",
+			"teamId": "54",
+			"teamAbbrev": "VGK",
+			"active": true
+		},
+		{
+			"playerId": "8482097",
+			"name": "Jack Quinn",
+			"positionCode": "R",
+			"teamId": "7",
+			"teamAbbrev": "BUF",
+			"active": true
+		},
+		{
+			"playerId": "8486048",
+			"name": "Jack Hextall",
+			"positionCode": "C",
+			"teamId": "20",
+			"teamAbbrev": "CGY",
+			"active": true
+		},
+		{
+			"playerId": "8486126",
+			"name": "Jack Anderson",
+			"positionCode": "D",
+			"teamId": "25",
+			"teamAbbrev": "DAL",
+			"active": true
+		},
+		{
+			"playerId": "8480835",
+			"name": "Jack Drury",
+			"positionCode": "C",
+			"teamId": "18",
+			"teamAbbrev": "NSH",
+			"active": true
+		},
+		{
+			"playerId": "8484426",
+			"name": "Jack Phelan",
+			"positionCode": "D",
+			"teamId": "17",
+			"teamAbbrev": "DET",
+			"active": true
+		},
+		{
+			"playerId": "8485408",
+			"name": "Jack Murtagh",
+			"positionCode": "L",
+			"teamId": "4",
+			"teamAbbrev": "PHI",
+			"active": true
+		},
+		{
+			"playerId": "8485469",
+			"name": "Jack Williams",
+			"positionCode": "C",
+			"teamId": "29",
+			"teamAbbrev": "CBJ",
+			"active": true
+		},
+		{
+			"playerId": "8483517",
+			"name": "Jack Sparkes",
+			"positionCode": "D",
+			"teamId": "26",
+			"teamAbbrev": "LAK",
+			"active": true
+		},
+		{
+			"playerId": "8485399",
+			"name": "Jack Ivankovic",
+			"positionCode": "G",
+			"teamId": "18",
+			"teamAbbrev": "NSH",
+			"active": true
+		},
+		{
+			"playerId": "8482144",
+			"name": "Jack Thompson",
+			"positionCode": "D",
+			"teamId": "23",
+			"teamAbbrev": "VAN",
+			"active": true
+		},
+		{
+			"playerId": "8482686",
+			"name": "Jack Peart",
+			"positionCode": "D",
+			"teamId": "30",
+			"teamAbbrev": "MIN",
+			"active": true
+		},
+		{
+			"playerId": "8482774",
+			"name": "Jack Harvey",
+			"positionCode": "L",
+			"teamId": "14",
+			"teamAbbrev": "TBL",
+			"active": true
+		},
+		{
+			"playerId": "8478458",
+			"name": "Jack Roslovic",
+			"positionCode": "C",
+			"teamId": "10",
+			"teamAbbrev": "TOR",
+			"active": true
+		},
+		{
+			"playerId": "8480056",
+			"name": "Jack Rathbone",
+			"positionCode": "D",
+			"teamId": "7",
+			"teamAbbrev": "BUF",
+			"active": true
+		},
+		{
+			"playerId": "8480855",
+			"name": "Jack McBain",
+			"positionCode": "C",
+			"teamId": "68",
+			"teamAbbrev": "UTA",
+			"active": true
+		},
+		{
+			"playerId": "8482072",
+			"name": "Jack Ahcan",
+			"positionCode": "D",
+			"teamId": "18",
+			"teamAbbrev": "NSH",
+			"active": true
+		},
+		{
+			"playerId": "8482514",
+			"name": "Jack Smith",
+			"positionCode": "C",
+			"teamId": "8",
+			"teamAbbrev": "MTL",
+			"active": true
+		},
+		{
+			"playerId": "8483433",
+			"name": "Jack Devine",
+			"positionCode": "R",
+			"teamId": "13",
+			"teamAbbrev": "FLA",
+			"active": true
+		},
+		{
+			"playerId": "8484837",
+			"name": "Jack Berglund",
+			"positionCode": "C",
+			"teamId": "4",
+			"teamAbbrev": "PHI",
+			"active": true
+		},
+		{
+			"playerId": "8484868",
+			"name": "Jack Pridham",
+			"positionCode": "R",
+			"teamId": "14",
+			"teamAbbrev": "TBL",
+			"active": true
+		},
+		{
+			"playerId": "8485409",
+			"name": "Jack Nesbitt",
+			"positionCode": "C",
+			"teamId": "4",
+			"teamAbbrev": "PHI",
+			"active": true
+		},
+		{
+			"playerId": "8481030",
+			"name": "Jack St. Ivany",
+			"positionCode": "D",
+			"teamId": "15",
+			"teamAbbrev": "WSH",
+			"active": true
+		},
+		{
+			"playerId": "8486171",
+			"name": "T.J. Hughes",
+			"positionCode": "R",
+			"teamId": "21",
+			"teamAbbrev": "COL",
+			"active": true
+		},
+		{
+			"playerId": "8478888",
+			"name": "Cameron Hughes",
+			"positionCode": "C",
+			"teamId": "25",
+			"teamAbbrev": "DAL",
+			"active": true
+		},
+		{
+			"playerId": "8482684",
+			"name": "Luke Hughes",
+			"positionCode": "D",
+			"teamId": "1",
+			"teamAbbrev": "NJD",
+			"active": true
+		},
+		{
+			"playerId": "8480800",
+			"name": "Quinn Hughes",
+			"positionCode": "D",
+			"teamId": "30",
+			"teamAbbrev": "MIN",
+			"active": true
+		}
+	],
+	"o'reilly": [
+		{
+			"playerId": "8484770",
+			"name": "Sam O'Reilly",
+			"positionCode": "R",
+			"teamId": "14",
+			"teamAbbrev": "TBL",
+			"active": true
+		},
+		{
+			"playerId": "8475158",
+			"name": "Ryan O'Reilly",
+			"positionCode": "C",
+			"teamId": "18",
+			"teamAbbrev": "NSH",
+			"active": true
+		}
+	],
+	"stutzle": [
+		{
+			"playerId": "8482116",
+			"name": "Tim Stützle",
+			"positionCode": "C",
+			"teamId": "9",
+			"teamAbbrev": "OTT",
+			"active": true
+		}
+	],
+	"van riemsdyk": [
+		{
+			"playerId": "8477845",
+			"name": "Trevor van Riemsdyk",
+			"positionCode": "D",
+			"teamId": "5",
+			"teamAbbrev": "PIT",
+			"active": true
+		},
+		{
+			"playerId": "8484849",
+			"name": "Lucas Van Vliet",
+			"positionCode": "C",
+			"teamId": "54",
+			"teamAbbrev": "VGK",
+			"active": true
+		}
+	],
+	"gretzky": []
+}

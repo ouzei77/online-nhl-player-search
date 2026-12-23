@@ -33,6 +33,7 @@ const TEAM_CLASS_MAP: Record<string, string> = {
 	STL: 'st-louis-blues',
 	TBL: 'tampa-bay-lightning',
 	TOR: 'toronto-maple-leafs',
+	UTA: 'utah-mammoth',
 	VAN: 'vancouver-canucks',
 	VGK: 'vegas-golden-knights',
 	WSH: 'washington-capitals',

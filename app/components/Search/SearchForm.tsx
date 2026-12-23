@@ -3,15 +3,15 @@ import Joi from 'joi';
 import styles from './SearchForm.module.css';
 import PlayerDropdown from './PlayerDropdown';
 
-// Joi schema for input validation (allows basic Latin + extended Latin letters)
+// Joi schema for input validation (allows letters of any alphabet, e.g. in "Nečas")
 const nameSchema = Joi.string()
-	.pattern(/^[a-zA-Z\u00C0-\u00FF\s.-]+$/)
+	.pattern(/^[\p{L}\p{M}\s.'’-]+$/u)
 	.min(3)
 	.max(30)
 	.required()
 	.messages({
 		'string.pattern.base':
-			'Player name must contain only letters (including accents), spaces, periods, and hyphens.',
+			'Player name must contain only letters (including accents), spaces, periods, apostrophes, and hyphens.',
 		'string.min': 'Player name must be at least 3 characters long.',
 		'string.max': 'Player name must be at most 30 characters long.',
 		'any.required': 'Player name is required.',

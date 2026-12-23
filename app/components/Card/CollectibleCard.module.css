@@ -511,6 +511,12 @@
 	--team-accent: #ffffff;
 }
 
+.utah-mammoth {
+	--team-primary: #69b3e7;
+	--team-secondary: #010101;
+	--team-accent: #ffffff;
+}
+
 .vancouver-canucks {
 	--team-primary: #00205b;
 	--team-secondary: #00843d;

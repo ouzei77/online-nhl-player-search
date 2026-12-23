@@ -5,6 +5,7 @@
 
 const NHL_API_BASE = 'https://api-web.nhle.com/v1';
 const NHL_STATS_API_BASE = 'https://api.nhle.com/stats/rest/en';
+const NHL_SEARCH_API = 'https://search.d3.nhle.com/api/v1/search/player';
 
 // Rate limiting configuration
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
@@ -236,124 +237,49 @@ async function enrichTeamData(teamData: any): Promise<any> {
 	};
 }
 
+/** The words of a name without accents or punctuation: "Tim Stützle" becomes ["tim", "stutzle"] */
+function wordsOf(name: string): string[] {
+	return name
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f'’.]/g, '')
+		.toLowerCase()
+		.split(/[\s-]+/)
+		.filter(Boolean);
+}
+
 /**
- * Search player directory using NHL Stats API
+ * Find active players through the search behind NHL.com
  */
-async function searchPlayerDirectory(rawName: string): Promise<any> {
-	const name = (rawName || '').trim();
-	if (!name) {
-		throw new Error('Name is required for player search');
-	}
-
-	// Normalize the name to Title Case for the Stats API
-	// Handles special cases like "Mc" and "Mac" prefixes
-	const toTitleCase = (s: string) => {
-		if (!s) return '';
-		const lower = s.toLowerCase().trim();
-		
-		// Handle "Mc" prefix (e.g., "mcdavid" -> "McDavid")
-		if (lower.startsWith('mc') && lower.length > 2) {
-			return 'Mc' + lower.charAt(2).toUpperCase() + lower.slice(3);
-		}
-		
-		// Handle "Mac" prefix (e.g., "mackinnon" -> "MacKinnon")
-		if (lower.startsWith('mac') && lower.length > 3) {
-			return 'Mac' + lower.charAt(3).toUpperCase() + lower.slice(4);
-		}
-		
-		// Standard Title Case
-		return lower.charAt(0).toUpperCase() + lower.slice(1);
-	};
-
-	const parts = name.split(/\s+/);
-	let lastNameRaw = parts[parts.length - 1];
-	let firstNameRaw = parts.length > 1 ? parts.slice(0, -1).join(' ') : null;
-
-	lastNameRaw = toTitleCase(lastNameRaw);
-	if (firstNameRaw) {
-		firstNameRaw = toTitleCase(firstNameRaw);
-	}
-
-	// Escape single quotes for SQL-like cayenneExp syntax
-	const escapeSqlString = (s: string) => s.replace(/'/g, "''");
-
-	let cayenneExp = `lastName like '${escapeSqlString(lastNameRaw)}%'`;
-	if (firstNameRaw) {
-		cayenneExp = `firstName like '${escapeSqlString(firstNameRaw)}%' and ${cayenneExp}`;
-	}
-
-	const url = `${NHL_STATS_API_BASE}/players?sort=lastName&limit=25&cayenneExp=${encodeURIComponent(cayenneExp)}`;
-
-	console.log('[INFO] Searching players via NHL Stats API:', url);
-
-	const response = await fetch(url, {
-		headers: {
-			'User-Agent': 'NHL-Card-App/1.0'
-		}
+async function searchPlayers(typed: string): Promise<any[]> {
+	const query = new URLSearchParams({
+		culture: 'en-us',
+		limit: '50',
+		active: 'true',
+		q: typed.replace(/’/g, "'")
 	});
-
+	const response = await fetch(`${NHL_SEARCH_API}?${query}`);
 	if (!response.ok) {
 		throw new Error(`Failed to search players: ${response.status}`);
 	}
+	const found: any[] = await response.json();
 
-	const json = await response.json();
-	const rows = Array.isArray(json.data) ? json.data : [];
+	// The NHL returns everyone who matches any of the words ("jack hughes" finds
+	// every Jack). Keep those who match all of them, unless that leaves nobody.
+	const words = wordsOf(typed);
+	const matchesAll = (name: string) => {
+		const parts = wordsOf(name);
+		return words.every((word) => parts.some((part) => part.startsWith(word)));
+	};
+	const precise = found.filter((player) => matchesAll(player.name));
 
-	// Normalizer for robust comparison
-	const normalize = (s: string) =>
-		(s || '')
-			.normalize('NFD')
-			.replace(/[\u0300-\u036f]/g, '')
-			.toLowerCase()
-			.trim()
-			.replace(/\s+/g, ' ');
-
-	const inputNorm = normalize(name);
-
-	const candidates = await Promise.all(
-		rows
-			.map(async (row: any) => {
-				const playerId = row.playerId ?? row.id;
-				const fullName = row.fullName || row.skaterFullName || row.goalieFullName;
-				const teamId = row.teamId ?? row.currentTeamId ?? null;
-				
-				if (!playerId || !fullName) return null;
-				
-				// Only include players with an active team (on a roster)
-				if (!teamId) return null;
-				
-				// Lookup team name - if team doesn't exist, player is not active
-				const team = await lookupTeamById(teamId);
-				if (!team) return null; // Team not found = player not on active roster
-				
-				const teamName = team.fullName || null;
-				
-				return {
-					playerId,
-					fullName,
-					teamId,
-					teamName
-				};
-			})
+	return Promise.all(
+		(precise.length ? precise : found).map(async (player) => ({
+			playerId: Number(player.playerId),
+			fullName: player.name,
+			teamId: player.teamId ? Number(player.teamId) : null,
+			teamName: (await lookupTeamByTricode(player.teamAbbrev))?.fullName ?? player.teamAbbrev ?? null
+		}))
 	);
-	
-	// Filter out null values (players without active teams)
-	const validCandidates = candidates.filter((c: any) => c !== null);
-
-	if (!validCandidates.length) {
-		return [];
-	}
-
-	// Sort candidates: exact match first, then by relevance
-	const exactMatch = validCandidates.find((c: any) => normalize(c.fullName) === inputNorm);
-	
-	// If exact match found, put it first, otherwise use all candidates
-	const sortedCandidates = exactMatch
-		? [exactMatch, ...validCandidates.filter((c: any) => c !== exactMatch)]
-		: validCandidates;
-
-	// Return top 5 candidates
-	return sortedCandidates.slice(0, 5);
 }
 
 /**
@@ -373,65 +299,50 @@ function resolveLocalizedString(value: any): string {
 }
 
 /**
- * NHL Team Name to Abbreviation Mapping
+ * Look up the abbreviation of a team from its full name, past names included
+ * (e.g. "Utah Hockey Club"). Returns null if the team list can't be reached:
+ * the statistics are worth showing without it.
  */
-const nhlTeamAbbreviations: Record<string, string> = {
-	"Anaheim Ducks": "ANA",
-	"Boston Bruins": "BOS",
-	"Buffalo Sabres": "BUF",
-	"Calgary Flames": "CGY",
-	"Carolina Hurricanes": "CAR",
-	"Chicago Blackhawks": "CHI",
-	"Colorado Avalanche": "COL",
-	"Columbus Blue Jackets": "CBJ",
-	"Dallas Stars": "DAL",
-	"Detroit Red Wings": "DET",
-	"Edmonton Oilers": "EDM",
-	"Florida Panthers": "FLA",
-	"Los Angeles Kings": "LAK",
-	"Minnesota Wild": "MIN",
-	"Montreal Canadiens": "MTL",
-	"Montréal Canadiens": "MTL", // Catching potential accents
-	"Nashville Predators": "NSH",
-	"New Jersey Devils": "NJD",
-	"New York Islanders": "NYI",
-	"New York Rangers": "NYR",
-	"Ottawa Senators": "OTT",
-	"Philadelphia Flyers": "PHI",
-	"Pittsburgh Penguins": "PIT",
-	"San Jose Sharks": "SJS",
-	"Seattle Kraken": "SEA",
-	"St. Louis Blues": "STL",
-	"St Louis Blues": "STL", // Catching missing periods
-	"Tampa Bay Lightning": "TBL",
-	"Toronto Maple Leafs": "TOR",
-	"Utah Mammoth": "UTA", // Updated from Utah Hockey Club
-	"Vancouver Canucks": "VAN",
-	"Vegas Golden Knights": "VGK",
-	"Washington Capitals": "WSH",
-	"Winnipeg Jets": "WPG"
-};
+async function abbreviationsByTeamName(): Promise<Map<string, string>> {
+	try {
+		const { teams } = await fetchTeamMetaFromStats();
+		// Reused names (e.g. "Winnipeg Jets") belong to the newest team, which has the highest id
+		const oldestFirst = [...teams].sort((a: any, b: any) => a.id - b.id);
+		return new Map(oldestFirst.map((t: any) => [t.fullName, t.triCode]));
+	} catch {
+		return new Map();
+	}
+}
+
+/** Minutes from the NHL's "MM:SS" time on ice */
+function minutesOnIce(timeOnIce: any): number {
+	const [minutes, seconds] = String(timeOnIce ?? '0:0').split(':').map(Number);
+	return (minutes || 0) + (seconds || 0) / 60;
+}
 
 /**
- * Inject team abbreviations into seasonTotals entries
+ * The NHL lists a season once per team. Add those entries up, so that a player
+ * traded mid-season gets the whole season's numbers.
  */
-function injectTeamAbbrev(seasonTotals: any[]): any[] {
-	if (!Array.isArray(seasonTotals)) {
-		return seasonTotals;
-	}
+function combineTeamEntries(entries: any[]): any {
+	if (entries.length < 2) return entries[0] ?? null;
 
-	return seasonTotals.map((season: any) => {
-		// Only attempt to map if it's an NHL season and we have a team name
-		if (season.leagueAbbrev === "NHL" && season.teamName) {
-			const fullName = resolveLocalizedString(season.teamName);
-			
-			// Inject the abbreviation, fallback to null if not found in dict
-			if (fullName && nhlTeamAbbreviations[fullName]) {
-				season.teamAbbrev = nhlTeamAbbreviations[fullName];
-			}
-		}
-		return season;
-	});
+	const total = (field: string) => entries.reduce((sum, e) => sum + (e[field] ?? 0), 0);
+	const minutes = entries.reduce((sum, e) => sum + minutesOnIce(e.timeOnIce), 0);
+	const shotsAgainst = total('shotsAgainst');
+	const goalsAgainst = total('goalsAgainst');
+
+	return {
+		gamesPlayed: total('gamesPlayed'),
+		goals: total('goals'),
+		assists: total('assists'),
+		points: total('points'),
+		plusMinus: total('plusMinus'),
+		wins: total('wins'),
+		shutouts: total('shutouts'),
+		savePctg: shotsAgainst > 0 ? 1 - goalsAgainst / shotsAgainst : null,
+		goalsAgainstAvg: minutes > 0 ? (goalsAgainst * 60) / minutes : null
+	};
 }
 
 /**
@@ -477,15 +388,14 @@ async function fetchPlayerDataFromNhl(playerId: number): Promise<any> {
 		// Stats parsing based on official landing structure
 		const featuredStats = landingData.featuredStats || {};
 		const careerTotals = landingData.careerTotals || featuredStats.careerTotals || {};
-		let seasonTotalsArray =
+		const seasonTotalsArray =
 			Array.isArray(landingData.seasonTotals) && landingData.seasonTotals.length
 				? landingData.seasonTotals
 				: Array.isArray(featuredStats.seasonTotals)
 				? featuredStats.seasonTotals
 				: [];
 		
-		// Inject team abbreviations into seasonTotals entries
-		seasonTotalsArray = injectTeamAbbrev(seasonTotalsArray);
+		const abbreviations = await abbreviationsByTeamName();
 
 		const normalizeSkaterTotals = (src: any = {}) => ({
 			games: src.gamesPlayed ?? src.games ?? src.gp ?? 0,
@@ -536,26 +446,40 @@ async function fetchPlayerDataFromNhl(playerId: number): Promise<any> {
 		const nhlSeasons = seasonTotalsArray.filter((s: any) => s.leagueAbbrev === 'NHL');
 		
 		// Group by season and gameTypeId
-		const seasonMap = new Map<string, { regular: any; playoffs: any }>();
+		const entriesBySeason = new Map<string, { regular: any[]; playoffs: any[] }>();
 		
 		for (const entry of nhlSeasons) {
 			const seasonId = String(entry.season || '');
-			const gameTypeId = entry.gameTypeId;
 			
-			if (!seasonMap.has(seasonId)) {
-				seasonMap.set(seasonId, { regular: null, playoffs: null });
+			if (!entriesBySeason.has(seasonId)) {
+				entriesBySeason.set(seasonId, { regular: [], playoffs: [] });
 			}
 			
-			const seasonData = seasonMap.get(seasonId)!;
+			const seasonEntries = entriesBySeason.get(seasonId)!;
 			
-			if (gameTypeId === 2) {
-				// Regular season
-				seasonData.regular = entry;
-			} else if (gameTypeId === 3) {
-				// Playoffs
-				seasonData.playoffs = entry;
+			if (entry.gameTypeId === 2) {
+				seasonEntries.regular.push(entry);
+			} else if (entry.gameTypeId === 3) {
+				seasonEntries.playoffs.push(entry);
 			}
 		}
+
+		const teamsOf = (entries: any[]): string => {
+			const names = entries.map((e) => abbreviations.get(resolveLocalizedString(e.teamName)));
+			return [...new Set(names.filter(Boolean))].join('/');
+		};
+
+		const seasonMap = new Map(
+			[...entriesBySeason].map(([seasonId, { regular, playoffs }]) => [
+				seasonId,
+				{
+					regular: combineTeamEntries(regular),
+					playoffs: combineTeamEntries(playoffs),
+					team: teamsOf(regular.length ? regular : playoffs) || null,
+					playoffTeam: teamsOf(playoffs) || null
+				}
+			])
+		);
 
 		// Calculate current season ID based on current date
 		// NHL seasons typically start in October, so if we're in October or later, use current year
@@ -619,17 +543,12 @@ async function fetchPlayerDataFromNhl(playerId: number): Promise<any> {
 					: normalizeGoalieTotals(seasonData.playoffs))
 				: null;
 			
-			// Extract team abbreviation directly from the raw entry
-			// The seasonTotals entries have teamAbbrev field directly
-			const teamSource = seasonData.regular ? seasonData.regular : (seasonData.playoffs ? seasonData.playoffs : null);
-			// Check for teamAbbrev directly on the entry (this is the correct field from the API)
-			const teamAbbrev = teamSource?.teamAbbrev || null;
-			
 			return {
 				season: seasonId,
 				regular: regularStats,
 				playoffs: playoffsStats,
-				team: teamAbbrev || null  // Only return abbreviation, never full name
+				team: seasonData.team,
+				playoffTeam: seasonData.playoffTeam
 			};
 		});
 
@@ -752,7 +671,8 @@ async function fetchPlayerDataFromNhl(playerId: number): Promise<any> {
 					? formatSkaterStats(season.playoffs)
 					: formatGoalieStats(season.playoffs))
 				: null,
-			team: season.team || null
+			team: season.team || null,
+			playoffTeam: season.playoffTeam || null
 		}));
 
 		return {
@@ -854,10 +774,10 @@ export async function handleNhlApi(request: Request, env: Env): Promise<Response
 				);
 			}
 
-			const matches = await searchPlayerDirectory(name);
-			if (!matches || matches.length === 0) {
+			const matches = await searchPlayers(name);
+			if (matches.length === 0) {
 				return addRateLimitHeaders(
-					errorResponse('Player not found in NHL Stats directory', 404, origin, allowedOrigin)
+					errorResponse('Player not found', 404, origin, allowedOrigin)
 				);
 			}
 

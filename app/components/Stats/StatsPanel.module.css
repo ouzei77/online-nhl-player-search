@@ -366,6 +366,11 @@ td.seasonType {
         font-size: 0.45rem;
         padding: 4px 6px;
         line-height: 1.2;
+    }
+
+    /* A season split between several teams wraps onto a second line */
+    .mobileCombined .seasonLabelCombined span {
+        display: inline-block;
         white-space: nowrap;
     }
 

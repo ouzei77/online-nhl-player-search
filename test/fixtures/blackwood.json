@@ -1,0 +1,410 @@
+{
+	"playerId": 8478406,
+	"isActive": true,
+	"currentTeamId": 21,
+	"currentTeamAbbrev": "COL",
+	"fullTeamName": {
+		"default": "Colorado Avalanche",
+		"fr": "Avalanche du Colorado"
+	},
+	"teamCommonName": {
+		"default": "Avalanche"
+	},
+	"firstName": {
+		"default": "Mackenzie"
+	},
+	"lastName": {
+		"default": "Blackwood"
+	},
+	"sweaterNumber": 39,
+	"position": "G",
+	"headshot": "https://assets.nhle.com/mugs/nhl/20262027/COL/8478406.png",
+	"teamLogo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+	"playerSlug": "mackenzie-blackwood-8478406",
+	"featuredStats": {
+		"season": 20262027,
+		"regularSeason": {
+			"subSeason": {
+				"gamesPlayed": 20,
+				"goalsAgainstAvg": 2.468113,
+				"losses": 4,
+				"otLosses": 1,
+				"savePctg": 0.90625,
+				"shutouts": 2,
+				"wins": 14
+			},
+			"career": {
+				"gamesPlayed": 311,
+				"goalsAgainstAvg": 2.868959,
+				"losses": 117,
+				"otLosses": 31,
+				"savePctg": 0.905556,
+				"shutouts": 19,
+				"wins": 140
+			}
+		}
+	},
+	"careerTotals": {
+		"regularSeason": {
+			"assists": 2,
+			"gamesPlayed": 311,
+			"gamesStarted": 292,
+			"goals": 0,
+			"goalsAgainst": 839,
+			"goalsAgainstAvg": 2.868959,
+			"losses": 117,
+			"otLosses": 31,
+			"pim": 6,
+			"savePctg": 0.905556,
+			"shotsAgainst": 8873,
+			"shutouts": 19,
+			"timeOnIce": "17546:26",
+			"wins": 140
+		},
+		"playoffs": {
+			"assists": 0,
+			"gamesPlayed": 11,
+			"gamesStarted": 10,
+			"goals": 0,
+			"goalsAgainst": 27,
+			"goalsAgainstAvg": 2.740651,
+			"losses": 5,
+			"otLosses": 0,
+			"pim": 0,
+			"savePctg": 0.891566,
+			"shotsAgainst": 249,
+			"shutouts": 1,
+			"timeOnIce": "591:06",
+			"wins": 4
+		}
+	},
+	"seasonTotals": [
+		{
+			"assists": 0,
+			"gameTypeId": 2,
+			"gamesPlayed": 35,
+			"gamesStarted": 35,
+			"goals": 0,
+			"goalsAgainst": 106,
+			"goalsAgainstAvg": 3.042162,
+			"leagueAbbrev": "NHL",
+			"losses": 17,
+			"otLosses": 4,
+			"savePctg": 0.901943,
+			"season": 20202021,
+			"sequence": 1,
+			"shotsAgainst": 1081,
+			"shutouts": 1,
+			"teamCommonName": {
+				"default": "Devils"
+			},
+			"teamName": {
+				"default": "New Jersey Devils",
+				"fr": "Devils du New Jersey"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "New Jersey",
+				"fr": "du New Jersey"
+			},
+			"timeOnIce": "2090:37",
+			"wins": 14
+		},
+		{
+			"assists": 0,
+			"gameTypeId": 2,
+			"gamesPlayed": 25,
+			"gamesStarted": 24,
+			"goals": 0,
+			"goalsAgainst": 79,
+			"goalsAgainstAvg": 3.38801,
+			"leagueAbbrev": "NHL",
+			"losses": 10,
+			"otLosses": 4,
+			"savePctg": 0.891929,
+			"season": 20212022,
+			"sequence": 1,
+			"shotsAgainst": 731,
+			"shutouts": 2,
+			"teamCommonName": {
+				"default": "Devils"
+			},
+			"teamName": {
+				"default": "New Jersey Devils",
+				"fr": "Devils du New Jersey"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "New Jersey",
+				"fr": "du New Jersey"
+			},
+			"timeOnIce": "1399:03",
+			"wins": 9
+		},
+		{
+			"assists": 0,
+			"gameTypeId": 2,
+			"gamesPlayed": 22,
+			"gamesStarted": 20,
+			"goals": 0,
+			"goalsAgainst": 60,
+			"goalsAgainstAvg": 3.198434,
+			"leagueAbbrev": "NHL",
+			"losses": 6,
+			"otLosses": 2,
+			"pim": 2,
+			"savePctg": 0.893428,
+			"season": 20222023,
+			"sequence": 1,
+			"shotsAgainst": 563,
+			"shutouts": 0,
+			"teamCommonName": {
+				"default": "Devils"
+			},
+			"teamName": {
+				"default": "New Jersey Devils",
+				"fr": "Devils du New Jersey"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "New Jersey",
+				"fr": "du New Jersey"
+			},
+			"timeOnIce": "1125:33",
+			"wins": 10
+		},
+		{
+			"gameTypeId": 2,
+			"gamesPlayed": 2,
+			"goalsAgainst": 6,
+			"goalsAgainstAvg": 3.03,
+			"leagueAbbrev": "AHL",
+			"losses": 1,
+			"otLosses": 0,
+			"savePctg": 0.891,
+			"season": 20222023,
+			"sequence": 152247,
+			"shotsAgainst": 55,
+			"shutouts": 0,
+			"teamName": {
+				"default": "Utica Comets"
+			},
+			"timeOnIce": "118:37",
+			"wins": 1
+		},
+		{
+			"assists": 0,
+			"gameTypeId": 2,
+			"gamesPlayed": 44,
+			"gamesStarted": 41,
+			"goals": 0,
+			"goalsAgainst": 140,
+			"goalsAgainstAvg": 3.446672,
+			"leagueAbbrev": "NHL",
+			"losses": 25,
+			"otLosses": 4,
+			"pim": 2,
+			"savePctg": 0.898771,
+			"season": 20232024,
+			"sequence": 1,
+			"shotsAgainst": 1383,
+			"shutouts": 2,
+			"teamCommonName": {
+				"default": "Sharks"
+			},
+			"teamName": {
+				"default": "San Jose Sharks",
+				"fr": "Sharks de San Jose"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "San Jose",
+				"fr": "de San Jose"
+			},
+			"timeOnIce": "2437:08",
+			"wins": 10
+		},
+		{
+			"assists": 0,
+			"gameTypeId": 2,
+			"gamesPlayed": 19,
+			"gamesStarted": 17,
+			"goals": 0,
+			"goalsAgainst": 53,
+			"goalsAgainstAvg": 3.004109,
+			"leagueAbbrev": "NHL",
+			"losses": 9,
+			"otLosses": 3,
+			"pim": 0,
+			"savePctg": 0.910806,
+			"season": 20242025,
+			"sequence": 1,
+			"shotsAgainst": 583,
+			"shutouts": 1,
+			"teamCommonName": {
+				"default": "Sharks"
+			},
+			"teamName": {
+				"default": "San Jose Sharks",
+				"fr": "Sharks de San Jose"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "San Jose",
+				"fr": "de San Jose"
+			},
+			"timeOnIce": "1058:33",
+			"wins": 6
+		},
+		{
+			"assists": 1,
+			"gameTypeId": 2,
+			"gamesPlayed": 37,
+			"gamesStarted": 36,
+			"goals": 0,
+			"goalsAgainst": 84,
+			"goalsAgainstAvg": 2.327855,
+			"leagueAbbrev": "NHL",
+			"losses": 12,
+			"otLosses": 3,
+			"pim": 2,
+			"savePctg": 0.913043,
+			"season": 20242025,
+			"sequence": 2,
+			"shotsAgainst": 966,
+			"shutouts": 3,
+			"teamCommonName": {
+				"default": "Avalanche"
+			},
+			"teamName": {
+				"default": "Colorado Avalanche",
+				"fr": "Avalanche du Colorado"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Colorado",
+				"fr": "du Colorado"
+			},
+			"timeOnIce": "2165:05",
+			"wins": 22
+		},
+		{
+			"assists": 0,
+			"gameTypeId": 3,
+			"gamesPlayed": 7,
+			"gamesStarted": 7,
+			"goals": 0,
+			"goalsAgainst": 19,
+			"goalsAgainstAvg": 2.709447,
+			"leagueAbbrev": "NHL",
+			"losses": 4,
+			"otLosses": 0,
+			"pim": 0,
+			"savePctg": 0.892045,
+			"season": 20242025,
+			"sequence": 1,
+			"shotsAgainst": 176,
+			"shutouts": 1,
+			"teamCommonName": {
+				"default": "Avalanche"
+			},
+			"teamName": {
+				"default": "Colorado Avalanche",
+				"fr": "Avalanche du Colorado"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Colorado",
+				"fr": "du Colorado"
+			},
+			"timeOnIce": "420:45",
+			"wins": 3
+		},
+		{
+			"assists": 0,
+			"gameTypeId": 2,
+			"gamesPlayed": 39,
+			"gamesStarted": 36,
+			"goals": 0,
+			"goalsAgainst": 90,
+			"goalsAgainstAvg": 2.505006,
+			"leagueAbbrev": "NHL",
+			"losses": 10,
+			"otLosses": 2,
+			"pim": 0,
+			"savePctg": 0.903537,
+			"season": 20252026,
+			"sequence": 1,
+			"shotsAgainst": 933,
+			"shutouts": 3,
+			"teamCommonName": {
+				"default": "Avalanche"
+			},
+			"teamName": {
+				"default": "Colorado Avalanche",
+				"fr": "Avalanche du Colorado"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Colorado",
+				"fr": "du Colorado"
+			},
+			"timeOnIce": "2155:41",
+			"wins": 23
+		},
+		{
+			"assists": 0,
+			"gameTypeId": 3,
+			"gamesPlayed": 4,
+			"gamesStarted": 3,
+			"goals": 0,
+			"goalsAgainst": 8,
+			"goalsAgainstAvg": 2.817728,
+			"leagueAbbrev": "NHL",
+			"losses": 1,
+			"otLosses": 0,
+			"pim": 0,
+			"savePctg": 0.890411,
+			"season": 20252026,
+			"sequence": 1,
+			"shotsAgainst": 73,
+			"shutouts": 0,
+			"teamCommonName": {
+				"default": "Avalanche"
+			},
+			"teamName": {
+				"default": "Colorado Avalanche",
+				"fr": "Avalanche du Colorado"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Colorado",
+				"fr": "du Colorado"
+			},
+			"timeOnIce": "170:21",
+			"wins": 1
+		},
+		{
+			"assists": 0,
+			"gameTypeId": 2,
+			"gamesPlayed": 20,
+			"gamesStarted": 19,
+			"goals": 0,
+			"goalsAgainst": 48,
+			"goalsAgainstAvg": 2.468113,
+			"leagueAbbrev": "NHL",
+			"losses": 4,
+			"otLosses": 1,
+			"pim": 0,
+			"savePctg": 0.90625,
+			"season": 20262027,
+			"sequence": 1,
+			"shotsAgainst": 512,
+			"shutouts": 2,
+			"teamCommonName": {
+				"default": "Avalanche"
+			},
+			"teamName": {
+				"default": "Colorado Avalanche",
+				"fr": "Avalanche du Colorado"
+			},
+			"teamPlaceNameWithPreposition": {
+				"default": "Colorado",
+				"fr": "du Colorado"
+			},
+			"timeOnIce": "1166:53",
+			"wins": 14
+		}
+	]
+}

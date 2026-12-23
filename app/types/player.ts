@@ -21,7 +21,10 @@ export interface Season {
 	season: string;
 	regular: SkaterStats | GoalieStats | null;
 	playoffs: SkaterStats | GoalieStats | null;
+	/** Abbreviations of the season's teams in order, e.g. "COL/CAR/DAL" after trades */
 	team?: string | null;
+	/** The team the playoffs were played for */
+	playoffTeam?: string | null;
 }
 
 export interface CareerStats {
