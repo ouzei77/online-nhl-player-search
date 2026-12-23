@@ -49,7 +49,7 @@ The Cloudflare Workers environment is emulated locally by Miniflare (built into 
 | `npm run preview` | Preview the production build locally |
 | `npm run deploy` | Build and deploy to Cloudflare Workers |
 | `npm run cf-typegen` | Regenerate TypeScript types from `wrangler.json` bindings |
-| `npm run check` | Type-check, test, build and dry-run deploy |
+| `npm run check` | Type-check, test, build and dry-run deploy. GitHub runs this after every push. |
 
 ## Project Structure
 
