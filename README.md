@@ -76,11 +76,9 @@ For a deeper explanation of how the pieces fit together, see [docs/architecture.
 
 ## Deployment
 
-If you don't have a Cloudflare account, [create one for free](https://dash.cloudflare.com/sign-up). Then run:
+The app is at https://online-nhl-player-search.a7f9c2d4.workers.dev. Cloudflare publishes a new version when `main` changes on GitHub. It runs `npm run check` first, and a failure leaves the old version online.
 
-```bash
-npm run deploy
-```
+`npm run deploy` publishes from your own computer. It doesn't work in Claude's cloud sessions, where the file upload to Cloudflare fails. To publish your own copy, [create a free Cloudflare account](https://dash.cloudflare.com/sign-up) first.
 
 To upload a preview version without promoting it to production:
 
