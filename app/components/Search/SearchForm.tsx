@@ -63,9 +63,10 @@ export default function SearchForm({ disabled, onPlayerSelect }: SearchFormProps
 		setIsSearching(true);
 		try {
 			const players = await lookUp(name);
-			if (players?.length === 1) choose(players[0]);
-			else if (players) offer(players);
-			if (players?.length === 0) alert(NOBODY_FOUND);
+			if (!players) return;
+			if (players.length === 1) return choose(players[0]);
+			offer(players);
+			if (players.length === 0) alert(NOBODY_FOUND);
 		} catch {
 			offer([]);
 			alert('An error occurred while searching. Please try again.');

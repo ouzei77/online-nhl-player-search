@@ -9,6 +9,9 @@ export const RANTANEN = rantanen.playerId;
 export const KELLER = keller.playerId;
 export const BLACKWOOD = blackwood.playerId;
 
+/** When the answers were recorded: "the current season" depends on it. */
+export const RECORDED_ON = new Date("2026-12-23");
+
 /**
  * Stands in for the NHL's servers, answering with recorded real responses.
  * It is the only thing the tests replace.
@@ -27,6 +30,7 @@ export function nhlServers(url: URL): Response {
 }
 
 /** Ask the Worker for a path, the way the page does. */
-export function askWorker(path: string, env: Partial<Env> = {}): Promise<Response> {
-	return handleNhlApi(new Request(new URL(path, "https://app.test")), { CLIENT_ORIGIN: "*", NHL_LIMIT: { limit: async () => ({ success: true }) }, ...env } as Env);
+export function askWorker(path: string, env: Partial<Env> = {}, headers: Record<string, string> = {}): Promise<Response> {
+	const settings = { CLIENT_ORIGIN: "*", NHL_LIMIT: { limit: async () => ({ success: true }) }, ...env } as Env;
+	return handleNhlApi(new Request(new URL(path, "https://app.test"), { headers }), settings);
 }

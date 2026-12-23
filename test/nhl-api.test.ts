@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { BLACKWOOD, KELLER, RANTANEN, askWorker, nhlServers } from "./nhl-servers";
+import { BLACKWOOD, KELLER, RANTANEN, RECORDED_ON, askWorker, nhlServers } from "./nhl-servers";
 
 async function get(path: string) {
 	const response = await askWorker(path);
@@ -9,8 +9,14 @@ async function get(path: string) {
 const search = (typed: string) => get(`/nhl/search-player?name=${encodeURIComponent(typed)}`);
 const namesFound = async (typed: string) => (await search(typed)).body.candidates.map((c: any) => c.fullName);
 
-beforeEach(() => vi.stubGlobal("fetch", async (input: string) => nhlServers(new URL(input))));
-afterEach(() => vi.unstubAllGlobals());
+beforeEach(() => {
+	vi.useFakeTimers({ toFake: ["Date"], now: RECORDED_ON });
+	vi.stubGlobal("fetch", async (input: string) => nhlServers(new URL(input)));
+});
+afterEach(() => {
+	vi.useRealTimers();
+	vi.unstubAllGlobals();
+});
 
 describe("searching for a player", () => {
 	test("a surname finds every active player who has it", async () => {
@@ -61,6 +67,17 @@ describe("when something is wrong", () => {
 		expect(found.candidates[0]).toMatchObject({ fullName: "Tim Stützle", teamName: "OTT" });
 	});
 
+	test("only the websites that are allowed to may read the answers", async () => {
+		const allowedFor = async (origin: string, allowed: string) => {
+			const env = { CLIENT_ORIGIN: allowed } as unknown as Partial<Env>;
+			return (await askWorker("/nhl/player-data?playerId=1", env, { Origin: origin })).headers.get("Access-Control-Allow-Origin");
+		};
+
+		expect(await allowedFor("https://friend.test", "*")).toBe("https://friend.test");
+		expect(await allowedFor("https://friend.test", "https://friend.test")).toBe("https://friend.test");
+		expect(await allowedFor("https://other.test", "https://friend.test")).toBeNull();
+	});
+
 	test("a visitor asking too often is told to wait", async () => {
 		const response = await askWorker("/nhl/search-player?name=hughes", { NHL_LIMIT: { limit: async () => ({ success: false }) } });
 
@@ -94,6 +111,17 @@ describe("a player's seasons", () => {
 		expect(saves_pct).toBeCloseTo(0.912, 3);
 		expect(avg_goals_against).toBeCloseTo(2.55, 2);
 		expect(team).toBe("SJS/COL");
+	});
+
+	test("a season stays the current one until the next starts in October", async () => {
+		const currentOn = async (date: string) => {
+			vi.setSystemTime(new Date(date));
+			return (await get(`/nhl/player-data?playerId=${RANTANEN}`)).body.currentSeason.regular?.games_played ?? null;
+		};
+
+		expect(await currentOn("2026-09-30")).toBe(64); // 2025-26
+		expect(await currentOn("2026-10-01")).toBe(34); // 2026-27
+		expect(await currentOn("2027-10-01")).toBeNull(); // hasn't played yet
 	});
 
 	test("seasons under a team's earlier name still show the team", async () => {

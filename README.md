@@ -13,7 +13,7 @@ A full-stack web application for searching and viewing NHL player profiles and s
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) 18 or later
+- [Node.js](https://nodejs.org/) 20 or later
 - npm (comes with Node.js)
 
 ### Installation
@@ -49,7 +49,7 @@ The Cloudflare Workers environment is emulated locally by Miniflare (built into 
 | `npm run preview` | Preview the production build locally |
 | `npm run deploy` | Build and deploy to Cloudflare Workers |
 | `npm run cf-typegen` | Regenerate TypeScript types from `wrangler.json` bindings |
-| `npm run check` | Everything above that can fail, ending in a dry-run deploy |
+| `npm run check` | Type-check, test, build and dry-run deploy |
 
 ## Project Structure
 

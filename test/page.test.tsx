@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import PlayerPage from "../app/routes/player";
-import { askWorker, nhlServers } from "./nhl-servers";
+import { RECORDED_ON, askWorker, nhlServers } from "./nhl-servers";
 
 /** What the page asked the Worker, and a way to hold answers back. */
 let asked: string[];
@@ -12,6 +12,7 @@ let photos: "arrive" | "never arrive";
 let alerts: string[];
 
 beforeEach(() => {
+	vi.useFakeTimers({ toFake: ["Date"], now: RECORDED_ON });
 	asked = [];
 	holdBack = () => undefined;
 	photos = "arrive";
@@ -35,6 +36,7 @@ beforeEach(() => {
 
 afterEach(() => {
 	cleanup();
+	vi.useRealTimers();
 	vi.unstubAllGlobals();
 });
 
